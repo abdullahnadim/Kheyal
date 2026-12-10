@@ -50,6 +50,9 @@ describe('HomeView', () => {
     const r = await render(<DateTimePrefsProvider><HomeView user={user} /></DateTimePrefsProvider>)
     await waitFor(() => r.container.textContent!.includes('Finish reading') && r.container.textContent!.includes('Study Plan'))
     expect(r.container.textContent).toContain('1 planned for today')
+    // Single weekday in date greeting (never "Friday, Fri, Dec 11").
+    const dateText = r.container.querySelector('[aria-label="Daily overview"] p')?.textContent ?? ''
+    expect(dateText).not.toMatch(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)day,\s+(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/)
     await r.unmount()
   })
 })

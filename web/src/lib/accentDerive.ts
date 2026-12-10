@@ -46,7 +46,7 @@ export const BASE_TOKENS: Record<'light' | 'dark', Record<string, [number, numbe
   dark: {
     canvas: [0.2291, 0.0084, 169.54], surface: [0.268, 0.0095, 164.15], raised: [0.295, 0.01, 164], pop: [0.302, 0.01, 164], 'selected-row': [0.295, 0.011, 164],
     'text-strong': [0.942, 0.005, 97], text: [0.942, 0.005, 97], muted: [0.775, 0.01, 140], faint: [0.735, 0.011, 140],
-    danger: [0.765, 0.138, 23.81], warning: [0.795, 0.13, 73.04], info: [0.765, 0.122, 259.53], success: [0.785, 0.13, 163.22], p1: [0.74, 0.155, 22.22],
+    danger: [0.765, 0.138, 23.81], warning: [0.795, 0.13, 73.04], info: [0.765, 0.122, 259.53], success: [0.785, 0.13, 163.22], p1: [0.7106, 0.1661, 22.22],
   },
 }
 
@@ -59,7 +59,7 @@ export const MIX = { hover: 0.86, softLight: 0.1, softTextLight: 0.8, focusLight
  * light and its accent text in dark, rounded down. A derived accent must be at
  * least this far from both, in both modes. accentDerive.test.ts recomputes it.
  */
-export const RED_GUARD = { light: 4.13, dark: 2.35 }
+export const RED_GUARD = { light: 4.13, dark: 3.66 }
 
 /** The lightness step of the searches, and how many steps they may take. */
 const STEP = 0.005

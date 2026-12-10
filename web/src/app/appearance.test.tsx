@@ -184,10 +184,10 @@ describe('Appearance → Sidebar', () => {
     const r = await render(<SidebarSection />)
     await waitFor(() => document.querySelectorAll('[data-destination-row] [role="switch"]').length === 5, 'the switches')
     const ids = [...document.querySelectorAll('[data-destination-row]')].map((e) => e.getAttribute('data-destination-row'))
-    expect(ids).toEqual(['inbox', 'today', 'upcoming', 'anytime', 'calendar', 'views', 'completed', 'feed', 'trash', 'filter', 'focus'])
-    // The fixed six have no switch (fewer-destinations D7); the promotable ones keep their setting row ids for links.
+    expect(ids).toEqual(['home', 'inbox', 'today', 'upcoming', 'calendar', 'completed', 'feed', 'trash', 'filter', 'focus'])
+    // The fixed five have no switch (Kheyal Main navigation); the promotable ones keep their setting row ids for links.
+    expect(document.querySelector('[data-destination-row="home"] [role="switch"]')).toBeNull()
     expect(document.querySelector('[data-destination-row="inbox"] [role="switch"]')).toBeNull()
-    expect(document.querySelector('[data-destination-row="anytime"] [role="switch"]')).toBeNull()
     expect(document.querySelector('[data-setting-row="sidebar-completed"]')?.getAttribute('data-destination-row')).toBe('completed')
     const completed = document.querySelector<HTMLButtonElement>('#sidebar-switch-completed')!
     expect(completed.getAttribute('aria-checked')).toBe('false')
@@ -235,7 +235,7 @@ describe('Appearance → Sidebar counts and destination order (sidebar-polish 2.
     await r.unmount()
   })
 
-  it('Keyboard: Alt+↑ twice on Calendar moves it above Anytime and Upcoming, announced, focus kept on its handle', async () => {
+  it('Keyboard: Alt+↑ twice on Calendar moves it above Today and Upcoming, announced, focus kept on its handle', async () => {
     const r = await render(<SidebarSection />)
     await waitFor(() => !!handle('calendar'), 'the list')
     handle('calendar').focus()
@@ -244,9 +244,9 @@ describe('Appearance → Sidebar counts and destination order (sidebar-polish 2.
     await waitFor(() => document.activeElement === handle('calendar'), 'focus kept')
     await key(handle('calendar'), 'ArrowUp', { altKey: true })
     await waitFor(() => rows()[2] === 'calendar', 'moved twice')
-    expect(rows().slice(0, 5)).toEqual(['inbox', 'today', 'calendar', 'upcoming', 'anytime'])
-    expect((await db.userPrefs.get('me'))?.sidebar_order?.split(',').slice(0, 5)).toEqual(['inbox', 'today', 'calendar', 'upcoming', 'anytime'])
-    await waitFor(() => document.querySelector('[data-setting-row="sidebar-destinations"] [role="status"]')?.textContent === 'Calendar moved to position 3 of 11', 'announced')
+    expect(rows().slice(0, 5)).toEqual(['home', 'inbox', 'calendar', 'today', 'upcoming'])
+    expect((await db.userPrefs.get('me'))?.sidebar_order?.split(',').slice(0, 5)).toEqual(['home', 'inbox', 'calendar', 'today', 'upcoming'])
+    await waitFor(() => document.querySelector('[data-setting-row="sidebar-destinations"] [role="status"]')?.textContent === 'Calendar moved to position 3 of 10', 'announced')
     await waitFor(() => document.activeElement === handle('calendar'), 'focus kept')
     await r.unmount()
   })

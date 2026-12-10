@@ -1296,3 +1296,20 @@ describe('the start guide entry (moments-and-onboarding 3.3)', () => {
   })
 })
 
+describe('Personal sidebar group (Habits visibility)', () => {
+  it('hides Habits when disabled and shows Habits when enabled without breaking Focus', async () => {
+    const { setHabitsOn } = await import('../lib/habitPrefs')
+    await setHabitsOn(false)
+    const rOff = await render(<Sidebar route={{ view: 'home' }} user={user} />)
+    await waitFor(() => !!rOff.container.querySelector('[data-testid="sidebar-personal"]'))
+    expect([...rOff.container.querySelectorAll('[data-testid="sidebar-personal"] [data-sidebar-item]')].map((el) => el.textContent?.trim())).toEqual(['Focus'])
+    await rOff.unmount()
+
+    await setHabitsOn(true)
+    const rOn = await render(<Sidebar route={{ view: 'home' }} user={user} />)
+    await waitFor(() => [...rOn.container.querySelectorAll('[data-testid="sidebar-personal"] [data-sidebar-item]')].some((el) => el.textContent?.trim() === 'Habits'))
+    expect([...rOn.container.querySelectorAll('[data-testid="sidebar-personal"] [data-sidebar-item]')].map((el) => el.textContent?.trim())).toEqual(['Focus', 'Habits'])
+    await rOn.unmount()
+  })
+})
+

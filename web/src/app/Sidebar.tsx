@@ -27,6 +27,7 @@ import { SidebarSchedule } from './calendar/SidebarSchedule'
 import { useShownSpace } from '../lib/sidebarSpace'
 import { SpaceSwitch } from './SpaceSwitch'
 import { useFeatures } from '../lib/features'
+import { useHabitsEnabled } from '../lib/habitPrefs'
 import { MoreMenu, useDestinations } from './sidebarDestinations'
 import { ProjectsGroup, useProjectEdits, useRevealProject } from './SidebarProjects'
 import { openTasksLabel, useSidebarCounts } from './useSidebarCounts'
@@ -65,6 +66,7 @@ export function Sidebar({ route, user, onSearch, onAddTask, onShortcuts, onFeedb
   const workspace = useCurrentWorkspace()
   // What the current workspace switched off leaves the sidebar (workspace-feature-switches D4).
   const on = useFeatures()
+  const habitsOn = useHabitsEnabled()
   // The space follows the screen where it belongs to one, else stays as chosen (notes-space D3); a space that is off, or All workspaces, is Tasks (habits-space D3).
   const space = useShownSpace(route.view)
   // All workspaces shows its three destinations and nothing else (all-workspaces D8).
@@ -159,10 +161,10 @@ export function Sidebar({ route, user, onSearch, onAddTask, onShortcuts, onFeedb
         {item({ view: 'projects' }, t('Projects'), 'layers')}
         {on('notes') && item({ view: 'notes' }, t('Notes'), 'notebook-pen')}
       </SidebarGroup>
-      {(on('focus') || on('habits')) && (
+      {(on('focus') || habitsOn) && (
         <SidebarGroup title={t('Personal')} label={t('Personal')} collapsed={collapsed} tight testId="sidebar-personal">
           {on('focus') && item({ view: 'focus' }, t('Focus'), 'clock')}
-          {on('habits') && item({ view: 'habits' }, t('Habits'), 'leaf')}
+          {habitsOn && item({ view: 'habits' }, t('Habits'), 'leaf')}
         </SidebarGroup>
       )}
       {finding && !collapsed && (

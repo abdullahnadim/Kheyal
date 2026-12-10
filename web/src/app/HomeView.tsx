@@ -2,7 +2,7 @@
 // upcoming schedule, active projects, daily habits and focus sessions.
 import { type FormEvent, useMemo, useState } from 'react'
 import { Button, Icon, PageBody, PageHeader } from '../ui'
-import { formatShort, localDueOf, logicalToday, weekday } from '../lib/dates'
+import { formatShort, localDueOf, logicalToday } from '../lib/dates'
 import { todayList, upcomingList, withoutArchived } from '../lib/dayLists'
 import { useFeature } from '../lib/features'
 import { useFocusState } from '../lib/focus/state'
@@ -62,7 +62,7 @@ function HomeQuickCapture({ today }: { today: string }) {
           onChange={(e) => setTitle(e.target.value)}
           placeholder={t('Capture a task or thought…')}
           aria-label={t('Capture a task or thought')}
-          className="ui-input flex-1"
+          className="ui-input min-w-0 flex-1"
           data-home-capture
         />
         <div className="flex items-center justify-between gap-2 sm:justify-end">
@@ -339,10 +339,10 @@ export function HomeView({ user }: { user: User }) {
   }, [focus, tasks])
 
   const displayName = user.name || user.email
-  const dateLine = `${weekday(today)}, ${dt.formatDate(today, 'long')}`
+  const dateLine = dt.formatDate(today, 'long')
 
   return (
-    <div data-home-page className="flex flex-col">
+    <div data-home-page className="flex min-w-0 flex-col overflow-x-hidden">
       <PageHeader title={t('Home')} help="home" />
       <PageBody className="max-w-[62rem] space-y-6 pb-8">
         <section aria-label={t('Daily overview')} className="space-y-1">
@@ -361,12 +361,12 @@ export function HomeView({ user }: { user: User }) {
 
         <HomeQuickCapture today={today} />
 
-        <div className="grid gap-4 lg:grid-cols-3">
-          <div className="space-y-4 lg:col-span-2">
+        <div className="grid min-w-0 gap-4 lg:grid-cols-3">
+          <div className="min-w-0 space-y-4 lg:col-span-2">
             <HomeTodayCard tasks={todayTasks} today={today} projectMap={projectMap} />
             <HomeUpcomingCard tasks={upcomingTasks} />
           </div>
-          <div className="space-y-4">
+          <div className="min-w-0 space-y-4">
             {focusOn && <HomeFocusCard activeTask={activeFocusTask} nextTask={todayTasks[0]} />}
             {habits.shown && <HomeHabitsCard kept={habits.progress.kept} due={habits.progress.due} />}
             <HomeProjectsCard projects={projects} counts={countsByProject} />
@@ -382,8 +382,8 @@ export function HomeView({ user }: { user: User }) {
                   </button>
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-meta text-muted">{t('Write freely without clutter.')}</span>
-                  <Button size="sm" variant="ghost" onClick={() => navigate({ view: 'notes', create: true })}>
+                  <span className="min-w-0 text-meta text-muted">{t('Write freely without clutter.')}</span>
+                  <Button size="sm" variant="ghost" className="shrink-0 whitespace-nowrap" onClick={() => navigate({ view: 'notes', create: true })}>
                     {t('New note')}
                   </Button>
                 </div>

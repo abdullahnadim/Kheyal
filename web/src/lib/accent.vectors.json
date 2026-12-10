@@ -52,13 +52,13 @@
     {
       "input": "#be123c",
       "note": "Rose light accent",
-      "light": "#be123c",
-      "dark": "#ff6e7c",
+      "light": "#bd114b",
+      "dark": "#ff6c88",
       "on": "#ffffff",
-      "button": "#c92344",
+      "button": "#c72253",
       "adjusted": {
         "lightness": false,
-        "hue": false
+        "hue": true
       }
     },
     {

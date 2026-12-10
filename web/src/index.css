@@ -341,9 +341,9 @@
     --ot-accent-soft-text: color-mix(in oklch, var(--ot-accent-text) var(--ot-mix-accent-soft-text-dark), oklch(1 0 0));
     --ot-chart-base: var(--ot-accent-text);
     --ot-focus: var(--ot-accent-text);
-    --ot-p1: oklch(0.74 0.155 22.22);
-    --ot-p2: oklch(0.785 0.15 55.93);
-    --ot-p3: oklch(0.75 0.135 254.62);
+    --ot-p1: oklch(0.7106 0.1661 22.22);
+    --ot-p2: oklch(0.7576 0.159 55.93);
+    --ot-p3: oklch(0.7137 0.1434 254.62);
     --ot-p4: oklch(0.64 0.035 257.42);
     --ot-p1-soft: oklch(0.2575 0.0886 26.04 / 0.4);
     --ot-p2-soft: oklch(0.2659 0.0762 36.26 / 0.4);
@@ -412,9 +412,9 @@
   --ot-accent-soft-text: color-mix(in oklch, var(--ot-accent-text) var(--ot-mix-accent-soft-text-dark), oklch(1 0 0));
   --ot-chart-base: var(--ot-accent-text);
   --ot-focus: var(--ot-accent-text);
-  --ot-p1: oklch(0.74 0.155 22.22);
-  --ot-p2: oklch(0.785 0.15 55.93);
-  --ot-p3: oklch(0.75 0.135 254.62);
+  --ot-p1: oklch(0.7106 0.1661 22.22);
+  --ot-p2: oklch(0.7576 0.159 55.93);
+  --ot-p3: oklch(0.7137 0.1434 254.62);
   --ot-p4: oklch(0.64 0.035 257.42);
   --ot-p1-soft: oklch(0.2575 0.0886 26.04 / 0.4);
   --ot-p2-soft: oklch(0.2659 0.0762 36.26 / 0.4);

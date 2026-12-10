@@ -19,31 +19,31 @@ describe('brand.svg', () => {
     expect(brandSymbol(source, 'colour').viewBox).toBe('0 0 64 64')
   })
 
-  // The tray mark (OpenSpec change brand-mark-tray, design D1 and D2).
-  const TRAY = 'M6 11.5 4.5 13v4.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V13L18 11.5'
-  const TICK = 'm8 8 4 4 7.5-7.5'
+  // The Kheyal geometric horizon + awareness ring mark.
+  const HORIZON = 'M5 17.5h14M6.5 14a5.5 5.5 0 0 1 11 0'
+  const RING = 'M12 5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z'
   const paths = (id: 'mono' | 'colour') => {
     const doc = new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${brandSymbol(source, id).body}</svg>`, 'image/svg+xml')
     return [...doc.querySelectorAll('path')]
   }
 
-  it('draws the mono tray in the text colour and the tick in the accent', () => {
+  it('draws the mono horizon in the text colour and the awareness ring in the accent', () => {
     const { body } = brandSymbol(source, 'mono')
     expect(body).toContain('stroke-width="2"')
-    const [tray, tick] = paths('mono')
-    expect(tray.getAttribute('d')).toBe(TRAY)
-    expect(tray.getAttribute('stroke')).toBe('currentColor')
-    expect(tick.getAttribute('d')).toBe(TICK)
-    expect(tick.getAttribute('style')).toContain('var(--ot-accent-text')
+    const [horizon, ring] = paths('mono')
+    expect(horizon.getAttribute('d')).toBe(HORIZON)
+    expect(horizon.getAttribute('stroke')).toBe('currentColor')
+    expect(ring.getAttribute('d')).toBe(RING)
+    expect(ring.getAttribute('style')).toContain('var(--ot-accent-text')
   })
 
-  it('draws the colour mark as a white tray and an emerald tick, centred on the slate square', () => {
+  it('draws the colour mark as a warm white horizon and sage ring, centred on the deep forest square', () => {
     const { body } = brandSymbol(source, 'colour')
-    expect(body).toContain('fill="#0f172a"')
+    expect(body).toContain('fill="#191e1c"')
     expect(body).toContain('transform="translate(8 8) scale(2)"')
-    const [tray, tick] = paths('colour')
-    expect([tray.getAttribute('d'), tray.getAttribute('stroke')]).toEqual([TRAY, '#ffffff'])
-    expect([tick.getAttribute('d'), tick.getAttribute('stroke')]).toEqual([TICK, '#34d399'])
+    const [horizon, ring] = paths('colour')
+    expect([horizon.getAttribute('d'), horizon.getAttribute('stroke')]).toEqual([HORIZON, '#f5f4ef'])
+    expect([ring.getAttribute('d'), ring.getAttribute('stroke')]).toEqual([RING, '#89a99a'])
   })
 })
 
@@ -57,17 +57,17 @@ describe('BrandMark', () => {
   })
 
   it('is named by its title', async () => {
-    const { container } = await render(<BrandMark title="OpenTodo" variant="colour" size={32} />)
+    const { container } = await render(<BrandMark title="Kheyal" variant="colour" size={32} />)
     const svg = container.querySelector('svg[role="img"]')!
-    expect(svg.getAttribute('aria-label')).toBe('OpenTodo')
+    expect(svg.getAttribute('aria-label')).toBe('Kheyal')
     expect(svg.getAttribute('data-brand-mark')).toBe('colour')
   })
 })
 
 describe('BrandWordmark', () => {
-  it('is the text OpenTodo in the strong tone', async () => {
+  it('is the text Kheyal in the strong tone', async () => {
     const { container } = await render(<BrandWordmark />)
-    expect(container.textContent).toBe('OpenTodo')
+    expect(container.textContent).toBe('Kheyal')
     expect(container.firstElementChild!.className).toContain('text-strong')
   })
 })
