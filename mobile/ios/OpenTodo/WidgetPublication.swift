@@ -1,0 +1,482 @@
+import Foundation
+#if canImport(WidgetKit)
+import WidgetKit
+#endif
+
+/// The Today list the widget draws (ios-shell design D8). The web app publishes it; the
+/// shell stores it where the widget extension can read it and relays the timeline reload.
+/// The widget itself never requests anything.
+enum WidgetPublication {
+    static let fileName = "widget.json"
+    static let kind = "TodayWidget"
+    /// The Completed widget (completed-widget D1), drawn from the same publication.
+    static let completedKind = "CompletedWidget"
+    /// The Inbox widget (inbox-widget D1), drawn from the same publication.
+    static let inboxKind = "InboxWidget"
+
+    struct Task: Decodable, Equatable {
+        let id: String
+        let title: String?
+        let time: String?
+        let priority: Int
+        let overdue: Bool
+        /// The task's due date, the occurrence a tick names (android-upcoming-calendar-widgets D6).
+        var due: String? = nil
+        /// The task's deadline, `YYYY-MM-DD` (widget-rows-like-app D1); absent from an older web app.
+        var deadline: String? = nil
+        /// Its subtasks, done of all; nil without any (widget-rows-like-app D1).
+        var subtasks: Subtasks? = nil
+
+        /// Priorities run 1 (highest) to 4, which means "no priority"; only 1-3 get a flag.
+        var flagged: Bool { (1...3).contains(priority) }
+
+        /// `opentodo://task/<id>`, or nil for an id that cannot be a link. The id comes from
+        /// the server's data, so it is percent-encoded rather than trusted to be URL-safe.
+        var link: URL? { WidgetPublication.taskLink(id) }
+    }
+
+    /// A row's subtasks: `done` of `total`, as the app's row counts them (widget-rows-like-app D1).
+    struct Subtasks: Decodable, Equatable {
+        let done: Int
+        let total: Int
+
+        /// Nil unless `total` is positive and `done` within it.
+        static func valid(_ s: Subtasks?) -> Subtasks? {
+            guard let s, s.total > 0, (0...s.total).contains(s.done) else { return nil }
+            return s
+        }
+    }
+
+    /// Unreserved characters only, so a slash, a space or a `?` in an id stays inside the
+    /// one path segment instead of adding a segment or a query of its own.
+    private static let unreserved = CharacterSet(charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~")
+
+    static func taskLink(_ id: String) -> URL? {
+        guard !id.isEmpty, let encoded = id.addingPercentEncoding(withAllowedCharacters: unreserved) else { return nil }
+        var components = URLComponents()
+        components.scheme = "opentodo"
+        components.host = "task"
+        components.percentEncodedPath = "/" + encoded
+        return components.url
+    }
+
+    /// The Inbox widget's list (inbox-widget D1): the app's Inbox in its order, title and
+    /// priority only, at most 50; `count` is the whole list. Locked: the count and no rows.
+    struct Inbox: Decodable, Equatable {
+        let count: Int
+        let tasks: [Task]
+
+        init(count: Int, tasks: [Task]) {
+            self.count = count
+            self.tasks = tasks
+        }
+
+        private enum CodingKeys: String, CodingKey { case count, tasks }
+        private struct Row: Decodable {
+            let id: String
+            let title: String?
+            let priority: Int?
+            let deadline: String?
+            let subtasks: Subtasks?
+
+            private enum CodingKeys: String, CodingKey { case id, title, priority, deadline, subtasks }
+
+            /// The details are read leniently: one that cannot be read is left out, not the row.
+            init(from decoder: Decoder) throws {
+                let c = try decoder.container(keyedBy: CodingKeys.self)
+                id = try c.decode(String.self, forKey: .id)
+                title = try c.decodeIfPresent(String.self, forKey: .title)
+                priority = try c.decodeIfPresent(Int.self, forKey: .priority)
+                deadline = try? c.decodeIfPresent(String.self, forKey: .deadline)
+                subtasks = try? c.decodeIfPresent(Subtasks.self, forKey: .subtasks)
+            }
+        }
+
+        /// A row that cannot be read is left out, not a reason to drop the whole list.
+        private struct LenientRow: Decodable {
+            let row: Row?
+            init(from decoder: Decoder) throws { row = try? Row(from: decoder) }
+        }
+
+        /// A row is a Today row without a time, never overdue, so the widget draws it the same way.
+        /// Never throws: a malformed `inbox` reads as an empty one, so the Today and Completed
+        /// widgets still read the rest of the publication.
+        init(from decoder: Decoder) throws {
+            guard let c = try? decoder.container(keyedBy: CodingKeys.self) else {
+                count = 0
+                tasks = []
+                return
+            }
+            count = max(0, (try? c.decodeIfPresent(Int.self, forKey: .count)) ?? 0)
+            tasks = ((try? c.decodeIfPresent([LenientRow].self, forKey: .tasks)) ?? []).compactMap(\.row).filter { !$0.id.isEmpty }.map {
+                Task(id: $0.id, title: $0.title, time: nil, priority: $0.priority ?? 4, overdue: false,
+                     deadline: $0.deadline.flatMap { WidgetPublication.isDay($0) ? $0 : nil }, subtasks: Subtasks.valid($0.subtasks))
+            }
+        }
+    }
+
+    /// The app icon badge (ios-app-icon-badge D1): the count of each of the next days, `YYYY-MM-DD`,
+    /// for the device's Count setting; no counts for Off or a sign-out. A count only, never task content.
+    struct Badge: Decodable, Equatable {
+        let counts: [String: Int]
+
+        init(counts: [String: Int]) { self.counts = counts }
+
+        private enum CodingKeys: String, CodingKey { case counts }
+
+        /// `counts` must be there and be numbers, or the badge is not read at all (and left as it is);
+        /// a key that is not a day is left out and a negative count reads as zero.
+        init(from decoder: Decoder) throws {
+            let c = try decoder.container(keyedBy: CodingKeys.self)
+            let raw = try c.decode([String: Int].self, forKey: .counts)
+            counts = raw.filter { WidgetPublication.isDay($0.key) }.mapValues { max(0, $0) }
+        }
+
+        /// What the icon shows (ios-app-icon-badge D2): nil leaves it as it is (no count for `today`), 0 clears it.
+        func count(today: String) -> Int? {
+            if counts.isEmpty { return 0 }
+            return counts[today]
+        }
+    }
+
+    struct Publication: Decodable, Equatable {
+        let updatedAt: Double
+        let locked: Bool
+        let count: Int
+        let overdue: Int
+        let tasks: [Task]
+        /// What the web app applies from the widget (android-widget-list D3): `complete`, and
+        /// `complete-on` when a tick may name its occurrence. Absent from an older web app.
+        var actions: [String]? = nil
+        /// The Inbox widget's list (inbox-widget D1); absent from an older web app.
+        var inbox: Inbox? = nil
+        /// The app's logical today and the minutes after midnight its day starts (android-upcoming-calendar-widgets D7).
+        var today: String? = nil
+        var dayStart: Int? = nil
+        /// The account shows deadlines as dates, not as the countdown (deadline-dates D1, widget-rows-like-app D2).
+        var deadlineDates: Bool? = nil
+        /// The app icon badge (ios-app-icon-badge D1); absent from an older web app, which leaves the badge alone.
+        var badge: Badge? = nil
+
+        /// The number for the app icon at `now` (ios-app-icon-badge D2): the count of the app's logical
+        /// today; nil, leaving the badge as it is, without a badge or without a count for that day.
+        func badgeCount(now: Date = Date(), calendar: Calendar = .current) -> Int? {
+            badge?.count(today: logicalToday(now: now, calendar: calendar))
+        }
+
+        /// The app's logical today at `now`, `YYYY-MM-DD`, as Android's WidgetModel.logicalToday: the
+        /// phone's date `dayStart` minutes earlier; without one the published `today`, else the phone's date.
+        func logicalToday(now: Date = Date(), calendar: Calendar = .current) -> String {
+            if let dayStart, (0..<(24 * 60)).contains(dayStart) {
+                return WidgetPublication.day(now.addingTimeInterval(-Double(dayStart) * 60), calendar: calendar)
+            }
+            if let today, WidgetPublication.isDay(today) { return today }
+            return WidgetPublication.day(now, calendar: calendar)
+        }
+
+        /// When the app's next day begins after `now`: the next `dayStart` minutes past a midnight
+        /// (Android's CalendarWidget.nextDayStart).
+        func nextDayStart(after now: Date, calendar: Calendar = .current) -> Date? {
+            let minutes = dayStart.flatMap { (0..<(24 * 60)).contains($0) ? $0 : nil } ?? 0
+            guard let start = calendar.date(byAdding: .minute, value: minutes, to: calendar.startOfDay(for: now)) else { return nil }
+            return start > now ? start : calendar.date(byAdding: .day, value: 1, to: start)
+        }
+
+        /// The completion circle (ios-widget-complete D1): a web app that applies `?complete=`, and an unlocked account.
+        var canComplete: Bool { !locked && (actions ?? []).contains("complete") }
+        var canCompleteOn: Bool { canComplete && (actions ?? []).contains("complete-on") }
+
+        /// What a run sends for a tick on `task`: `<id>@<due>` when the web app reads it, so an
+        /// occurrence is completed once (Android's WidgetModel.completion).
+        func completion(_ task: Task) -> String {
+            if canCompleteOn, let due = task.due, WidgetPublication.isDay(due) { return "\(task.id)@\(due)" }
+            return task.id
+        }
+
+        /// The rows still shown once the `hidden` ticks are left out; none while locked.
+        func visibleTasks(hidden: Set<String>) -> [Task] { locked ? [] : tasks.filter { !hidden.contains($0.id) } }
+
+        /// The header's counts: the published ones less the rows hidden as completed.
+        func visibleCount(hidden: Set<String>) -> Int { max(0, count - tasks.filter { hidden.contains($0.id) }.count) }
+        func visibleOverdue(hidden: Set<String>) -> Int { max(0, overdue - tasks.filter { $0.overdue && hidden.contains($0.id) }.count) }
+
+        /// The Inbox rows still shown, and its count, once the `hidden` ticks are left out (inbox-widget D1).
+        func visibleInbox(hidden: Set<String>) -> [Task] { locked ? [] : (inbox?.tasks ?? []).filter { !hidden.contains($0.id) } }
+        func visibleInboxCount(hidden: Set<String>) -> Int { max(0, (inbox?.count ?? 0) - (inbox?.tasks ?? []).filter { hidden.contains($0.id) }.count) }
+    }
+
+    @discardableResult
+    static func publish(_ json: String) -> Bool {
+        guard let data = json.data(using: .utf8),
+              let publication = try? JSONDecoder().decode(Publication.self, from: data) else { return false }
+        Store.write(data, fileName)
+        // android-widget-list D2: a tick the publication confirms (the row is gone) is done.
+        savePending(Pending.prune(loadPending(), published: publication, now: Date().timeIntervalSince1970 * 1000))
+        reload()
+        return publication.count >= 0
+    }
+
+    /// `date`'s day in `calendar`, `YYYY-MM-DD`.
+    static func day(_ date: Date, calendar: Calendar) -> String {
+        let d = calendar.dateComponents([.year, .month, .day], from: date)
+        return String(format: "%04d-%02d-%02d", d.year ?? 0, d.month ?? 0, d.day ?? 0)
+    }
+
+    /// Days from `today` to `deadline` (deadlines D2), negative once it has passed; nil when either is not a day.
+    static func deadlineDays(_ deadline: String, today: String) -> Int? {
+        var utc = Calendar(identifier: .gregorian)
+        utc.timeZone = TimeZone(identifier: "UTC")!
+        func date(_ s: String) -> Date? {
+            guard isDay(s) else { return nil }
+            let p = s.split(separator: "-").compactMap { Int($0) }
+            let c = DateComponents(year: p[0], month: p[1], day: p[2])
+            // Rejects a day the month does not have (2026-02-30), as Android's LocalDate.parse does.
+            guard c.isValidDate(in: utc) else { return nil }
+            return utc.date(from: c)
+        }
+        guard let from = date(today), let to = date(deadline) else { return nil }
+        return utc.dateComponents([.day], from: from, to: to).day
+    }
+
+    /// Whether a deadline shows as late, as the app's row tones it: on or after its day, or the task planned after it.
+    static func deadlineLate(days: Int, deadline: String, due: String?) -> Bool {
+        days <= 0 || (due.map { $0 > deadline } ?? false)
+    }
+
+    /// `YYYY-MM-DD` in ASCII digits and nothing after, as Kotlin's Regex.matches on Android.
+    static func isDay(_ s: String) -> Bool {
+        s.range(of: #"\A[0-9]{4}-[0-9]{2}-[0-9]{2}\z"#, options: .regularExpression) != nil
+    }
+
+    // MARK: Completing from the Today widget (ios-widget-complete D2, D3)
+
+    static let pendingFileName = "widget-pending.json"
+    static let queueFileName = "widget-queue.json"
+    /// The web app applies at most 50 ids from one address (shellActions.ts).
+    static let maxQueued = 50
+
+    /// The ticks no publication has confirmed yet, `{id: ms}`: Android's WidgetPending for the
+    /// Today list. A row is hidden while its tick is queued, and for `hideFor` after the run
+    /// that took it, so a completion that never applied shows the task again. Pure for tests.
+    enum Pending {
+        static let hideFor: Double = 30 * 60 * 1000
+
+        static func parse(_ data: Data?) -> [String: Double] {
+            guard let data, let o = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else { return [:] }
+            return o.compactMapValues { ($0 as? NSNumber)?.doubleValue }.filter { $0.value > 0 }
+        }
+
+        /// The ids ticked less than `hideFor` ago, and every id still in the queue.
+        static func hidden(_ pending: [String: Double], queued: [String], now: Double) -> Set<String> {
+            Set(pending.filter { now - $0.value >= 0 && now - $0.value < hideFor }.keys).union(queued.map(WidgetPublication.taskID))
+        }
+
+        /// After a publication: only the ticks it still lists and that are not too old.
+        static func prune(_ pending: [String: Double], published: Publication?, now: Double) -> [String: Double] {
+            let listed = Set((published?.tasks ?? []).map(\.id) + (published?.inbox?.tasks ?? []).map(\.id))
+            return pending.filter { listed.contains($0.key) && now - $0.value >= 0 && now - $0.value < hideFor }
+        }
+
+        /// The earliest moment a hidden row comes back by itself, for the widget's timeline.
+        static func nextReturn(_ pending: [String: Double], queued: [String], now: Double) -> Double? {
+            let waiting = Set(queued.map(WidgetPublication.taskID))
+            return pending.filter { !waiting.contains($0.key) && $0.value + hideFor > now }.map { $0.value + hideFor }.min()
+        }
+    }
+
+    /// The task of a queued completion: `a@2026-10-23` is the task `a`.
+    static func taskID(_ completion: String) -> String {
+        if let at = completion.lastIndex(of: "@"), isDay(String(completion[completion.index(after: at)...])) {
+            return String(completion[..<at])
+        }
+        return completion
+    }
+
+    static func loadPending() -> [String: Double] { Pending.parse(Store.read(pendingFileName)) }
+
+    static func savePending(_ pending: [String: Double]) {
+        if pending.isEmpty { return Store.remove(pendingFileName) }
+        if let data = try? JSONSerialization.data(withJSONObject: pending) { Store.write(data, pendingFileName) }
+    }
+
+    static func loadQueue() -> [String] {
+        guard let data = Store.read(queueFileName), let list = (try? JSONSerialization.jsonObject(with: data)) as? [Any] else { return [] }
+        return list.compactMap { $0 as? String }
+    }
+
+    private static func saveQueue(_ queue: [String]) {
+        if queue.isEmpty { return Store.remove(queueFileName) }
+        if let data = try? JSONSerialization.data(withJSONObject: queue) { Store.write(data, queueFileName) }
+    }
+
+    /// The rows the widget hides at `now`.
+    static func hidden(now: Date = Date()) -> Set<String> {
+        Pending.hidden(loadPending(), queued: loadQueue(), now: now.timeIntervalSince1970 * 1000)
+    }
+
+    /// When a hidden row comes back by itself, nil when none does.
+    static func nextReturn(after now: Date = Date()) -> Date? {
+        Pending.nextReturn(loadPending(), queued: loadQueue(), now: now.timeIntervalSince1970 * 1000)
+            .map { Date(timeIntervalSince1970: $0 / 1000) }
+    }
+
+    /// The circle's tap (Today or Inbox): hide the row now and queue the completion for the web app, which
+    /// applies it as its own op the next time the app runs; never written here. False, with
+    /// nothing changed, when the stored publication cannot complete or does not list the task.
+    @discardableResult
+    static func complete(taskID id: String, now: Date = Date()) -> Bool {
+        guard let publication = load(), publication.canComplete,
+              let task = (publication.tasks + (publication.inbox?.tasks ?? [])).first(where: { $0.id == id }) else { return false }
+        var pending = loadPending()
+        pending[id] = now.timeIntervalSince1970 * 1000
+        savePending(pending)
+        var queue = loadQueue()
+        let completion = publication.completion(task)
+        if !queue.contains(completion) && queue.count < maxQueued { queue.append(completion) }
+        saveQueue(queue)
+        reload()
+        return true
+    }
+
+    /// The address one hidden run completes every queued task at (shared fixture
+    /// bridge/actions.json `completePaths`), emptying the queue so each is sent once; nil when
+    /// nothing is queued. The 30 minutes of the rows it hid start now (ios-widget-complete D3).
+    static func takeCompletePath(now: Date = Date()) -> String? {
+        let queue = loadQueue()
+        guard !queue.isEmpty else { return nil }
+        Store.remove(queueFileName)
+        var pending = loadPending()
+        let at = now.timeIntervalSince1970 * 1000
+        // Every tick taken, also one a publication pruned while it waited: still listed then.
+        for completion in queue { pending[taskID(completion)] = at }
+        savePending(pending)
+        return completePath(queue)
+    }
+
+    /// Java's URLEncoder, as the Android app writes it: letters, digits and `.-*_` stay, a space is `+`.
+    private static let formSafe = CharacterSet(charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.-*_ ")
+
+    static func completePath(_ completions: [String]) -> String {
+        "/?" + completions.map { "complete=" + ($0.addingPercentEncoding(withAllowedCharacters: formSafe) ?? "").replacingOccurrences(of: " ", with: "+") }
+            .joined(separator: "&")
+    }
+
+    /// The old server's ticks go with its widget data.
+    static func clearCompletions() {
+        Store.remove(pendingFileName)
+        Store.remove(queueFileName)
+    }
+
+    static func load() -> Publication? {
+        guard let data = Store.read(fileName) else { return nil }
+        return try? JSONDecoder().decode(Publication.self, from: data)
+    }
+
+    /// What the Completed widget shows (completed-widget D1, D2), built from the last publication
+    /// only: today's completions and, while the account is readable, the last 7 days. A locked
+    /// account publishes today's count alone, so no days. The rule of Android's CompletedModel,
+    /// pinned by the shared fixtures widget-completed.json and widget-completed-locked.json.
+    struct Completed: Equatable {
+        struct Day: Equatable {
+            let day: String
+            let done: Int
+        }
+
+        let updatedAt: Double
+        let locked: Bool
+        let today: Int
+        let days: [Day]
+
+        static let dayCount = 7
+
+        /// Nil when nothing was published yet, or by a web app that publishes no completions.
+        static func parse(_ data: Data?) -> Completed? {
+            guard let data, let o = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any],
+                  let c = o["completed"] as? [String: Any] else { return nil }
+            let locked = o["locked"] as? Bool ?? false
+            var days: [Day] = []
+            if !locked, let list = c["days"] as? [Any] {
+                for item in list {
+                    guard let d = item as? [String: Any], let day = d["day"] as? String, isDay(day) else { continue }
+                    days.append(Day(day: day, done: max(0, (d["done"] as? NSNumber)?.intValue ?? 0)))
+                }
+            }
+            return Completed(updatedAt: (o["updatedAt"] as? NSNumber)?.doubleValue ?? 0, locked: locked,
+                             today: max(0, (c["today"] as? NSNumber)?.intValue ?? 0), days: Array(days.suffix(dayCount)))
+        }
+
+        private static func isDay(_ s: String) -> Bool { WidgetPublication.isDay(s) }
+
+        /// A bar's height out of 100: the day's count over the busiest day's; a day with any completion keeps a sliver.
+        static func barLevel(done: Int, max: Int) -> Int {
+            guard max > 0, done > 0 else { return 0 }
+            return Swift.min(100, Swift.max(6, done * 100 / max))
+        }
+
+        /// The day's weekday as one letter in `locale` (S, M… in English; L for lunedì).
+        static func weekdayLetter(_ day: String, locale: Locale = .current) -> String {
+            var calendar = Calendar(identifier: .gregorian)
+            calendar.timeZone = TimeZone(identifier: "UTC")!
+            calendar.locale = locale
+            let parser = DateFormatter()
+            parser.calendar = calendar
+            parser.locale = Locale(identifier: "en_US_POSIX")
+            parser.timeZone = calendar.timeZone
+            parser.dateFormat = "yyyy-MM-dd"
+            guard let date = parser.date(from: day) else { return "" }
+            return calendar.veryShortStandaloneWeekdaySymbols[calendar.component(.weekday, from: date) - 1]
+        }
+    }
+
+    static func loadCompleted() -> Completed? { Completed.parse(Store.read(fileName)) }
+
+    static func reload() {
+        #if canImport(WidgetKit)
+        WidgetCenter.shared.reloadTimelines(ofKind: kind)
+        WidgetCenter.shared.reloadTimelines(ofKind: completedKind)
+        WidgetCenter.shared.reloadTimelines(ofKind: inboxKind)
+        #endif
+    }
+}
+
+/// The publication: the fields an older shell read stay as strict as before; the ones added for the
+/// rows (widget-rows-like-app D2) are read leniently, so a wrong type leaves that one out, never the
+/// whole publication.
+extension WidgetPublication.Publication {
+    private enum CodingKeys: String, CodingKey { case updatedAt, locked, count, overdue, tasks, actions, inbox, today, dayStart, deadlineDates, badge }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(updatedAt: try c.decode(Double.self, forKey: .updatedAt),
+                  locked: try c.decode(Bool.self, forKey: .locked),
+                  count: try c.decode(Int.self, forKey: .count),
+                  overdue: try c.decode(Int.self, forKey: .overdue),
+                  tasks: try c.decode([WidgetPublication.Task].self, forKey: .tasks),
+                  actions: try c.decodeIfPresent([String].self, forKey: .actions),
+                  inbox: try c.decodeIfPresent(WidgetPublication.Inbox.self, forKey: .inbox),
+                  today: try? c.decodeIfPresent(String.self, forKey: .today),
+                  dayStart: try? c.decodeIfPresent(Int.self, forKey: .dayStart),
+                  deadlineDates: try? c.decodeIfPresent(Bool.self, forKey: .deadlineDates),
+                  // A badge that cannot be read is left out, never the publication (ios-app-icon-badge D1).
+                  badge: try? c.decodeIfPresent(WidgetPublication.Badge.self, forKey: .badge))
+    }
+}
+
+/// A Today row: the fields an older shell read stay as strict as before; the details
+/// (widget-rows-like-app D1) are read leniently, so one that cannot be read is left out
+/// and never costs the publication.
+extension WidgetPublication.Task {
+    private enum CodingKeys: String, CodingKey { case id, title, time, priority, overdue, due, deadline, subtasks }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(id: try c.decode(String.self, forKey: .id),
+                  title: try c.decodeIfPresent(String.self, forKey: .title),
+                  time: try c.decodeIfPresent(String.self, forKey: .time),
+                  priority: try c.decode(Int.self, forKey: .priority),
+                  overdue: try c.decode(Bool.self, forKey: .overdue),
+                  due: try c.decodeIfPresent(String.self, forKey: .due),
+                  deadline: (try? c.decodeIfPresent(String.self, forKey: .deadline)).flatMap { WidgetPublication.isDay($0) ? $0 : nil },
+                  subtasks: WidgetPublication.Subtasks.valid(try? c.decodeIfPresent(WidgetPublication.Subtasks.self, forKey: .subtasks)))
+    }
+}

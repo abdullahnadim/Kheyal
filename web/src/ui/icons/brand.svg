@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<!-- Kheyal (খেয়াল) brand mark: a mindful horizon arc and focal ring, derived from OpenTodo (AGPL-3.0, see LICENSE). The one source of every brand asset: scripts/brand-icons.mjs renders the rasters and the native icons from it. -->
+<symbol id="mono" viewBox="0 0 24 24"><g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17.5h14M6.5 14a5.5 5.5 0 0 1 11 0" stroke="currentColor"/><path d="M12 5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z" style="stroke:var(--ot-accent-text,#4d6c5f)"/></g></symbol>
+<symbol id="colour" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#191e1c"/><g transform="translate(8 8) scale(2)" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17.5h14M6.5 14a5.5 5.5 0 0 1 11 0" stroke="#f5f4ef"/><path d="M12 5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z" stroke="#89a99a"/></g></symbol>
+</svg>

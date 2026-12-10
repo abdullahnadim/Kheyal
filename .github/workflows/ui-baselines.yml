@@ -1,0 +1,135 @@
+name: UI baselines
+
+# The visual-regression baselines of the design workbench live on the ui-baselines
+# branch: one parentless commit, replaced on every change, so main's history no longer
+# grows with each copy of every PNG (OpenSpec ui-baselines-branch, docs/design-system.md).
+#
+# - Push to main with PNGs in web/src/ui/__screenshots__ (a merged pull request's new or
+#   changed baselines): fold them into the branch, then open (or update) the pull request
+#   that removes them from main. Main takes changes only through a pull request and the
+#   merge queue, so the fold never pushes to it. The pull request's branch has a fixed
+#   name: a second fold before it merges updates the same pull request.
+# - Run on main (Actions → UI baselines → Run workflow): regenerate every baseline inside
+#   the pinned Playwright image and replace the branch.
+# - Run on any other branch: regenerate inside the image and upload only the new or
+#   changed baselines as the ui-baselines artifact, to commit in web/src/ui/__screenshots__.
+#   The `stories` input limits it to the stories a branch changed (every story takes longer
+#   than one runner allows); it is ignored on main, which always regenerates every baseline.
+#
+# The first push to main after the branch is missing writes it from main's PNGs (or, when
+# main has just dropped them, from main's parent).
+on:
+  workflow_dispatch:
+    inputs:
+      stories:
+        description: 'Only the stories whose test titles match this regular expression, e.g. screens-signed-out (empty: every story; ignored on main)'
+        required: false
+        default: ''
+  push:
+    branches: [main]
+    paths: ['web/src/ui/__screenshots__/**']
+
+permissions:
+  contents: read
+
+# One writer of the branch at a time; never cancel a fold half-way.
+concurrency:
+  group: ui-baselines-branch
+  cancel-in-progress: false
+
+jobs:
+  fold:
+    name: Fold baselines into the ui-baselines branch
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      # A pull request the workflow's own token opens starts no pull_request run, so the
+      # fold starts CI on its branch by hand (the path tier, `base: main`).
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+      - name: Assemble the branch's set and this commit's baselines
+        env:
+          UI_BASELINES_REPO: origin
+        run: node scripts/ui-check/baselines.mjs fetch
+      - name: Replace the branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          commit=$(node scripts/ui-check/baselines.mjs commit)
+          # An empty id would make the push below delete the branch.
+          [ -n "$commit" ] || { echo "::error::baselines.mjs commit printed no commit id; the ui-baselines branch is left as it is"; exit 1; }
+          git push --force origin "$commit:refs/heads/ui-baselines"
+      - name: Open the pull request that removes them from main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: chore/move-ui-baselines
+          TITLE: Move UI baselines to the ui-baselines branch
+        run: |
+          ls web/src/ui/__screenshots__/*.png >/dev/null 2>&1 || exit 0
+          # From this push's commit: every PNG main has now, so a newer fold replaces the
+          # branch with a superset of what an older one removed.
+          git switch -q -c "$BRANCH"
+          git rm -q web/src/ui/__screenshots__/*.png
+          git commit -q -m "$TITLE"
+          git push --force origin "HEAD:refs/heads/$BRANCH"
+          if [ -z "$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[].number')" ]; then
+            gh pr create --head "$BRANCH" --base main --title "$TITLE" --body "The baselines in web/src/ui/__screenshots__ are now on the ui-baselines branch (UI baselines workflow, run $GITHUB_RUN_ID). This removes them from main. Opened by the workflow; a later fold updates it."
+          fi
+          gh workflow run ci.yml --ref "$BRANCH" -f base=main
+
+  regenerate:
+    name: Generate UI baselines
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    # Every story (over 3,000 screenshots on two workers) runs close to 30 minutes.
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    # The image the UI check job runs in (pinned by digest; same as PLAYWRIGHT_IMAGE in the Makefile).
+    container: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:f1e7e01021efd65dd1a2c56064be399f3e4de00fd021ac561325f2bfbb2b837a
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: npm i -g --no-audit --no-fund @playwright/test@"$(cat .playwright-version)"
+      - run: npm ci --no-audit --no-fund
+        working-directory: web
+      - run: npm run build-storybook
+        working-directory: web
+      - name: Assemble the current baselines
+        env:
+          UI_BASELINES_REPO: origin
+        run: node scripts/ui-check/baselines.mjs fetch
+      - name: Write baselines
+        working-directory: scripts/ui-check
+        env:
+          # With `stories`, every capture of those stories is rewritten, not only the ones past
+          # the threshold: a capture just under it keeps an older look (its light variant without
+          # a button its dark one has), and collect still uploads only the PNGs that differ.
+          UPDATE: ${{ (github.ref == 'refs/heads/main' || inputs.stories != '') && 'all' || 'changed' }}
+          # Through the environment, never into the script: the input is free text.
+          STORIES: ${{ github.ref != 'refs/heads/main' && inputs.stories || '' }}
+        run: NODE_PATH=$(npm root -g) playwright test -c playwright.config.ts --update-snapshots="$UPDATE" ${STORIES:+--grep "$STORIES"}
+      - name: Replace the branch (main)
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          commit=$(node scripts/ui-check/baselines.mjs commit)
+          # An empty id would make the push below delete the branch.
+          [ -n "$commit" ] || { echo "::error::baselines.mjs commit printed no commit id; the ui-baselines branch is left as it is"; exit 1; }
+          git push --force origin "$commit:refs/heads/ui-baselines"
+      - name: Collect the new or changed baselines
+        if: github.ref != 'refs/heads/main'
+        run: node scripts/ui-check/baselines.mjs collect ui-baselines-out
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.ref != 'refs/heads/main'
+        with:
+          name: ui-baselines
+          path: ui-baselines-out
+          if-no-files-found: warn

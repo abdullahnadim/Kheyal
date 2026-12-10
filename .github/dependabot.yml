@@ -1,0 +1,71 @@
+# Dependency updates (OpenSpec ci-release-gates): weekly, one grouped pull request per
+# ecosystem, so pinned versions, action SHAs and base-image digests do not go stale.
+# Every update is a normal pull request: CI runs in full and the maintainer merges.
+# Cooldown (supply-chain hardening): a version is proposed only once it has been
+# public for 7 days (30 for a new major), so a hijacked release that is yanked
+# within days never reaches a pull request. Security updates are not delayed.
+# Not covered: deploy/*/upstream (copies of third-party store files), extension/ (no
+# dependencies), Playwright (.playwright-version, read by the Makefile and the workflows,
+# whose container lines repeat it; bumped together with new UI baselines) and the
+# OpenSpec CLI (Makefile).
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
+    groups:
+      go:
+        patterns: ["*"]
+
+  - package-ecosystem: npm
+    directory: /web
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
+    open-pull-requests-limit: 5
+    groups:
+      web-minor-and-patch:
+        update-types: [minor, patch]
+    # Node 22: typescript-eslint 8.73 adds the optional peer @typescript/native, and
+    # npm 10 (Node 22's npm) then rejects the lockfile in `npm ci`.
+    ignore:
+      - dependency-name: typescript-eslint
+        versions: [">= 8.73.0"]
+
+  # The Android app (native-shells): AndroidX, the Android Gradle plugin, Kotlin.
+  - package-ecosystem: gradle
+    directory: /mobile/android
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
+    groups:
+      android:
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      base-images:
+        patterns: ["*"]

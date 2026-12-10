@@ -1,0 +1,12 @@
+# Build outputs of `make ios` and Xcode
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+
+# Signing material is made in CI for one run and never committed (ios-distribution D9)
+*.p8
+*.p12
+*.mobileprovision
+*.cer
+

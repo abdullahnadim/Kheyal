@@ -1,0 +1,245 @@
+{
+  "$comment": "Custom accent derivation vectors (OpenSpec change accent-colour, design D8): each picked colour with its derived values, checked by accentDerive.test.ts. Client-only: the server never renders the accent. Change these only on purpose, with a CHANGELOG entry, since every user with a custom accent sees the new values.",
+  "vectors": [
+    {
+      "input": "#047857",
+      "note": "Emerald light accent",
+      "light": "#047857",
+      "dark": "#50ae8a",
+      "on": "#ffffff",
+      "button": null,
+      "adjusted": {
+        "lightness": false,
+        "hue": false
+      }
+    },
+    {
+      "input": "#1d4ed8",
+      "note": "Blue light accent",
+      "light": "#1d4ed8",
+      "dark": "#6e9bff",
+      "on": "#ffffff",
+      "button": "#295de8",
+      "adjusted": {
+        "lightness": false,
+        "hue": false
+      }
+    },
+    {
+      "input": "#4338ca",
+      "note": "Indigo light accent",
+      "light": "#4338ca",
+      "dark": "#8995ff",
+      "on": "#ffffff",
+      "button": "#5654e6",
+      "adjusted": {
+        "lightness": false,
+        "hue": false
+      }
+    },
+    {
+      "input": "#6d28d9",
+      "note": "Violet light accent",
+      "light": "#6d28d9",
+      "dark": "#a68bff",
+      "on": "#ffffff",
+      "button": "#7c3fec",
+      "adjusted": {
+        "lightness": false,
+        "hue": false
+      }
+    },
+    {
+      "input": "#be123c",
+      "note": "Rose light accent",
+      "light": "#be123c",
+      "dark": "#ff6e7c",
+      "on": "#ffffff",
+      "button": "#c92344",
+      "adjusted": {
+        "lightness": false,
+        "hue": false
+      }
+    },
+    {
+      "input": "#c2410c",
+      "note": "Orange light accent",
+      "light": "#c2410c",
+      "dark": "#fa7549",
+      "on": "#ffffff",
+      "button": null,
+      "adjusted": {
+        "lightness": false,
+        "hue": false
+      }
+    },
+    {
+      "input": "#0f766e",
+      "note": "Teal light accent",
+      "light": "#0f766e",
+      "dark": "#53aca2",
+      "on": "#ffffff",
+      "button": null,
+      "adjusted": {
+        "lightness": false,
+        "hue": false
+      }
+    },
+    {
+      "input": "#334155",
+      "note": "Graphite light accent",
+      "light": "#334155",
+      "dark": "#8e9fb6",
+      "on": "#ffffff",
+      "button": "#5a697f",
+      "adjusted": {
+        "lightness": false,
+        "hue": false
+      }
+    },
+    {
+      "input": "#ff0000",
+      "note": "pure red",
+      "light": "#ca3800",
+      "dark": "#ff734d",
+      "on": "#ffffff",
+      "button": null,
+      "adjusted": {
+        "lightness": true,
+        "hue": true
+      }
+    },
+    {
+      "input": "#ffff00",
+      "note": "yellow",
+      "light": "#707000",
+      "dark": "#fdfd00",
+      "on": "#ffffff",
+      "button": null,
+      "adjusted": {
+        "lightness": true,
+        "hue": false
+      }
+    },
+    {
+      "input": "#00ff00",
+      "note": "lime",
+      "light": "#007f00",
+      "dark": "#00ff00",
+      "on": "#ffffff",
+      "button": null,
+      "adjusted": {
+        "lightness": true,
+        "hue": false
+      }
+    },
+    {
+      "input": "#00ffff",
+      "note": "cyan",
+      "light": "#007a7a",
+      "dark": "#00ffff",
+      "on": "#ffffff",
+      "button": null,
+      "adjusted": {
+        "lightness": true,
+        "hue": false
+      }
+    },
+    {
+      "input": "#000080",
+      "note": "navy",
+      "light": "#011f94",
+      "dark": "#6c9bff",
+      "on": "#ffffff",
+      "button": "#3060d5",
+      "adjusted": {
+        "lightness": true,
+        "hue": false
+      }
+    },
+    {
+      "input": "#000000",
+      "note": "black",
+      "light": "#353535",
+      "dark": "#9d9d9d",
+      "on": "#ffffff",
+      "button": "#696969",
+      "adjusted": {
+        "lightness": true,
+        "hue": false
+      }
+    },
+    {
+      "input": "#ffffff",
+      "note": "white",
+      "light": "#6d6d6d",
+      "dark": "#f5f5f5",
+      "on": "#ffffff",
+      "button": null,
+      "adjusted": {
+        "lightness": true,
+        "hue": false
+      }
+    },
+    {
+      "input": "#808080",
+      "note": "mid grey",
+      "light": "#6d6d6d",
+      "dark": "#9d9d9d",
+      "on": "#ffffff",
+      "button": null,
+      "adjusted": {
+        "lightness": true,
+        "hue": false
+      }
+    },
+    {
+      "input": "#ffc0cb",
+      "note": "pale pink",
+      "light": "#945d68",
+      "dark": "#ffc0cb",
+      "on": "#ffffff",
+      "button": null,
+      "adjusted": {
+        "lightness": true,
+        "hue": false
+      }
+    },
+    {
+      "input": "#d93025",
+      "note": "near-danger red",
+      "light": "#c53d00",
+      "dark": "#ff7448",
+      "on": "#ffffff",
+      "button": null,
+      "adjusted": {
+        "lightness": true,
+        "hue": true
+      }
+    },
+    {
+      "input": "#1f6feb",
+      "note": "a brand blue (spec scenario)",
+      "light": "#1567e2",
+      "dark": "#609dff",
+      "on": "#ffffff",
+      "button": null,
+      "adjusted": {
+        "lightness": true,
+        "hue": false
+      }
+    },
+    {
+      "input": "#ffe066",
+      "note": "pale yellow (spec scenario)",
+      "light": "#816c00",
+      "dark": "#ffe066",
+      "on": "#ffffff",
+      "button": null,
+      "adjusted": {
+        "lightness": true,
+        "hue": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="optionsTitle">OpenTodo Capture settings</title>
+  <style>
+    :root { color-scheme: light dark; --fg: #0f172a; --muted: #64748b; --bg: #f8fafc; --card: #fff; --line: #cbd5e1; --accent: #047857; --on-accent: #fff; --err: #dc2626; }
+    @media (prefers-color-scheme: dark) { :root { --fg: #e2e8f0; --muted: #94a3b8; --bg: #020617; --card: #0f172a; --line: #334155; --accent: #34d399; --on-accent: #022c22; --err: #f87171; } }
+    body { margin: 0; font: 14px/1.5 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+    main { max-width: 32rem; margin: 3rem auto; padding: 1.5rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+    h1 { font-size: 1.1rem; margin: 0 0 .5rem; }
+    h2 { font-size: 1rem; margin: 1.5rem 0 .25rem; }
+    p { color: var(--muted); margin: .5rem 0; }
+    label { display: block; margin-top: 1rem; font-weight: 500; }
+    input { box-sizing: border-box; width: 100%; margin-top: .25rem; padding: .5rem .75rem; font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 6px; }
+    input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+    button { margin-top: 1rem; padding: .45rem .9rem; font: inherit; font-weight: 500; color: var(--on-accent); background: var(--accent); border: 0; border-radius: 6px; cursor: pointer; }
+    #pending, #status { padding: .5rem .75rem; border-radius: 6px; border: 1px solid var(--line); }
+    #status.error { color: var(--err); border-color: var(--err); }
+    fieldset { border: 0; margin: .5rem 0 0; padding: 0; }
+    .choice { display: flex; gap: .5rem; align-items: flex-start; margin-top: .75rem; font-weight: 400; }
+    .choice input { width: auto; margin-top: .3rem; }
+    .help { color: var(--muted); font-size: .9em; }
+    #mode-status, #token-status { padding: .5rem .75rem; border-radius: 6px; border: 1px solid var(--line); }
+    #mode-status.error, #token-status.error { color: var(--err); border-color: var(--err); }
+    .secondary { color: var(--accent); background: transparent; border: 1px solid var(--accent); margin-left: .5rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 data-i18n="extName">OpenTodo Capture</h1>
+    <p data-i18n="optionsIntro">Enter the address of your OpenTodo server. The extension opens that server's capture screen for the current page. It stores only this address, holds no password or token and never contacts the server itself.</p>
+    <p id="pending" hidden></p>
+    <form id="form" novalidate>
+      <label for="server" data-i18n="serverLabel">Server URL</label>
+      <input id="server" name="server" type="url" placeholder="https://todo.example.com" autocomplete="url" required autofocus>
+      <button type="submit" data-i18n="save">Save</button>
+    </form>
+    <p id="status" role="status" hidden></p>
+    <h2 data-i18n="modeHeading">How Save works</h2>
+    <fieldset id="modes">
+      <legend class="sr-only" data-i18n="modeHeading">How Save works</legend>
+      <label class="choice"><input type="radio" name="mode" value="capture"> <span><strong data-i18n="modeCapture">Capture screen</strong><br><span class="help" data-i18n="modeCaptureHelp">Save opens your server's capture screen, where you check the task and save it. The extension holds no token and sends nothing itself.</span></span></label>
+      <label class="choice"><input type="radio" name="mode" value="quick"> <span><strong data-i18n="modeQuick">Quick save</strong><br><span class="help" data-i18n="modeQuickHelp">Save creates the task at once through your server's API, with the token below. The extension sends the line, the selected text and the page address to your server, and to no one else.</span></span></label>
+    </fieldset>
+    <p id="mode-status" role="status" hidden></p>
+    <form id="token-form" novalidate>
+      <label for="token" data-i18n="tokenLabel">API token</label>
+      <input id="token" name="token" type="password" autocomplete="off" spellcheck="false">
+      <p class="help" data-i18n="tokenHelp">Create a full-access token in OpenTodo under Settings, Integrations, API tokens, and name it after this browser so you can revoke it on its own. It stays on this device: browsers never synchronise it.</p>
+      <button type="submit" data-i18n="tokenSave">Check and save token</button>
+      <button type="button" id="forget" class="secondary" data-i18n="tokenForget" hidden>Forget token</button>
+    </form>
+    <p id="token-status" role="status" hidden></p>
+    <h2 data-i18n="screenshotsHeading">Screenshots</h2>
+    <p data-i18n="screenshotsIntro">"Add screenshot to OpenTodo" captures the visible part of a page and hands the image to your server's capture popup, where nothing is saved until you press Save. Handing it over needs access to your server's address, and only that address; the browser asks when you save it.</p>
+    <p id="screenshots" role="status"></p>
+    <button type="button" id="allow" data-i18n="allowScreenshots" hidden>Allow screenshots</button>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

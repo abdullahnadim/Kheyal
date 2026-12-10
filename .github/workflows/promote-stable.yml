@@ -1,0 +1,73 @@
+name: Promote stable
+
+# Points ghcr.io/<repo>:stable, the tag every platform template names (OpenSpec
+# stable-image-tag), at an already published release, without rebuilding it.
+# Releases move `stable` by themselves; run this once to create it, or to roll back.
+#
+# After the move to OpenTodoApp (deploy/deploy.json `legacy`): a release published only
+# under the legacy name ghcr.io/pixari/opentodo (0.14.2 and earlier) is first copied to
+# ghcr.io/opentodoapp/opentodo with its signatures, digest unchanged. The legacy name's
+# own `stable` is no longer moved (it received releases through 0.16.0).
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Published release to point stable at, for example 0.6.1 (no leading v, no pre-release)
+        required: true
+
+permissions:
+  contents: read
+  packages: write
+
+# One promotion at a time; a second one waits instead of racing the first.
+concurrency:
+  group: promote-stable
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    name: Point stable at ${{ inputs.version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Moving `stable` moves every install that follows it, so the owner approves it.
+    environment: promote
+    steps:
+      - name: Check the version
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          if ! printf '%s' "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::version must look like 0.6.1 (no v, no pre-release suffix)"; exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Copy a release from before the move
+        env:
+          IMAGE: ghcr.io/${{ github.repository }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          IMAGE=$(printf '%s' "$IMAGE" | tr '[:upper:]' '[:lower:]')
+          LEGACY=$(jq -r .legacy.image deploy/deploy.json)
+          if docker buildx imagetools inspect "$IMAGE:$VERSION" >/dev/null 2>&1 || [ "$IMAGE" = "$LEGACY" ]; then
+            echo "$IMAGE:$VERSION is published"; exit 0
+          fi
+          # cosign copy keeps the index byte for byte (same digest) and brings its signatures along.
+          if ! cosign copy "$LEGACY:$VERSION" "$IMAGE:$VERSION"; then
+            echo "::warning::cosign copy failed; copying $LEGACY:$VERSION without its signatures (verify it under the legacy name)"
+            docker buildx imagetools create -t "$IMAGE:$VERSION" "$LEGACY:$VERSION"
+          fi
+      - name: Retag
+        env:
+          IMAGE: ghcr.io/${{ github.repository }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          IMAGE=$(printf '%s' "$IMAGE" | tr '[:upper:]' '[:lower:]')
+          docker buildx imagetools inspect "$IMAGE:$VERSION" >/dev/null
+          docker buildx imagetools create -t "$IMAGE:stable" "$IMAGE:$VERSION"
+          docker buildx imagetools inspect "$IMAGE:stable"

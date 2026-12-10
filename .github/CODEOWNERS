@@ -1,0 +1,35 @@
+# Review owners for sensitive paths (OpenSpec ci-release-gates). With branch
+# protection requiring code owner review, changes here wait for the maintainer.
+# Later lines win, so the catch-all comes first.
+*                               @abdullahnadim
+
+# CI, release, dependency updates and the image build
+/.github/                       @abdullahnadim
+/Dockerfile                     @abdullahnadim
+/.dockerignore                  @abdullahnadim
+/Makefile                       @abdullahnadim
+/go.mod                         @abdullahnadim
+/go.sum                         @abdullahnadim
+/web/package.json               @abdullahnadim
+/web/package-lock.json          @abdullahnadim
+/scripts/ci-changes.sh          @abdullahnadim
+/scripts/repo-checks.test.mjs   @abdullahnadim
+/deploy/                        @abdullahnadim
+
+# Authentication, authorization, encryption and the data path
+/internal/auth/                 @abdullahnadim
+/internal/httpapi/              @abdullahnadim
+/internal/oidc/                 @abdullahnadim
+/internal/webauthn/             @abdullahnadim
+/internal/e2ee/                 @abdullahnadim
+/internal/sync/                 @abdullahnadim
+/internal/store/migrations/     @abdullahnadim
+/internal/backup/               @abdullahnadim
+/internal/outbound/             @abdullahnadim
+/internal/settings/             @abdullahnadim
+/web/src/lib/crypto.ts          @abdullahnadim
+/web/src/lib/e2ee.ts            @abdullahnadim
+/web/src/lib/e2eeSync.ts        @abdullahnadim
+/web/src/push-sw.js          @abdullahnadim
+/extension/manifest.json        @abdullahnadim
+/SECURITY.md                    @abdullahnadim

@@ -1,0 +1,50 @@
+{
+  "opentodoTheme": 1,
+  "id": "one-dark",
+  "name": "One Dark",
+  "author": "GitHub Inc.",
+  "licence": "MIT",
+  "source": "https://github.com/atom/one-dark-syntax",
+  "kind": "dark",
+  "seeds": {
+    "canvas": "#282c34",
+    "surface": "#282c34",
+    "text": "#abb2bf",
+    "accent": "#61afef",
+    "success": "#98c379",
+    "warning": "#e5c07b",
+    "danger": "oklch(0.7459 0.1448 17)",
+    "info": "#56b6c2"
+  },
+  "tokens": {
+    "muted": "oklch(0.759 0.0226 264.4)",
+    "faint": "oklch(0.7258 0.0225 262.91)",
+    "selected": "#3e4451",
+    "accent-text": "#61afef",
+    "hue-red": "oklch(0.6934 0.1448 17)",
+    "hue-orange": "#d19a66",
+    "hue-yellow": "#e5c07b",
+    "hue-lime": "oklch(0.7138 0.1635 128.85)",
+    "hue-green": "#98c379",
+    "hue-teal": "oklch(0.7138 0.1279 181.91)",
+    "hue-cyan": "#56b6c2",
+    "hue-blue": "#61afef",
+    "hue-indigo": "oklch(0.7138 0.1507 276.93)",
+    "hue-violet": "oklch(0.6961 0.1635 318.21)",
+    "hue-pink": "oklch(0.692 0.1439 27.69)",
+    "hue-slate": "oklch(0.6783 0.0225 262.91)"
+  },
+  "bar": "#282c34",
+  "notes": {
+    "adapted": {
+      "danger": "#e06c75",
+      "muted": "#828997",
+      "faint": "#5c6370",
+      "hue-red": "#e06c75",
+      "hue-violet": "#c678dd",
+      "hue-pink": "#be5046",
+      "hue-slate": "#5c6370"
+    },
+    "text": "One Dark by GitHub Inc., mapped onto OpenTodo's tokens by web/src/lib/theme/builtin/MAPPING.md. Label colours not in the palette (lime, teal, indigo) use OpenTodo's hue at the palette's lightness and chroma. Some colours were adapted for contrast: their published values are under adapted."
+  }
+}

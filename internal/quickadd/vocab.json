@@ -1,0 +1,4381 @@
+{
+ "en": {
+  "code": "en",
+  "dayMonthOrder": "MD",
+  "dayWords": {
+   "today": 0,
+   "tod": 0,
+   "tdy": 0,
+   "tonight": 0,
+   "tomorrow": 1,
+   "tmr": 1,
+   "tmrw": 1,
+   "day after tomorrow": 2
+  },
+  "weekdays": [
+   [
+    "monday",
+    "mon"
+   ],
+   [
+    "tuesday",
+    "tue",
+    "tues"
+   ],
+   [
+    "wednesday",
+    "wed"
+   ],
+   [
+    "thursday",
+    "thu",
+    "thur",
+    "thurs"
+   ],
+   [
+    "friday",
+    "fri"
+   ],
+   [
+    "saturday",
+    "sat"
+   ],
+   [
+    "sunday",
+    "sun"
+   ]
+  ],
+  "months": [
+   {
+    "names": [
+     "january"
+    ],
+    "abbr": [
+     "jan"
+    ]
+   },
+   {
+    "names": [
+     "february"
+    ],
+    "abbr": [
+     "feb"
+    ]
+   },
+   {
+    "names": [
+     "march"
+    ],
+    "abbr": [
+     "mar"
+    ]
+   },
+   {
+    "names": [
+     "april"
+    ],
+    "abbr": [
+     "apr"
+    ]
+   },
+   {
+    "names": [
+     "may"
+    ],
+    "abbr": []
+   },
+   {
+    "names": [
+     "june"
+    ],
+    "abbr": [
+     "jun"
+    ]
+   },
+   {
+    "names": [
+     "july"
+    ],
+    "abbr": [
+     "jul"
+    ]
+   },
+   {
+    "names": [
+     "august"
+    ],
+    "abbr": [
+     "aug"
+    ]
+   },
+   {
+    "names": [
+     "september"
+    ],
+    "abbr": [
+     "sep",
+     "sept"
+    ]
+   },
+   {
+    "names": [
+     "october"
+    ],
+    "abbr": [
+     "oct"
+    ]
+   },
+   {
+    "names": [
+     "november"
+    ],
+    "abbr": [
+     "nov"
+    ]
+   },
+   {
+    "names": [
+     "december"
+    ],
+    "abbr": [
+     "dec"
+    ]
+   }
+  ],
+  "before": [
+   "on",
+   "by",
+   "due"
+  ],
+  "deadlineWords": [
+   "deadline"
+  ],
+  "byWords": [
+   "by"
+  ],
+  "somedayWords": [
+   "someday",
+   "some day"
+  ],
+  "sectorPhrases": {
+   "this-week": [
+    "this week",
+    "sometime this week"
+   ],
+   "next-week": [
+    "sometime next week"
+   ],
+   "this-month": [
+    "this month",
+    "sometime this month"
+   ],
+   "next-month": [
+    "sometime next month"
+   ],
+   "this-quarter": [
+    "this quarter",
+    "sometime this quarter"
+   ],
+   "next-quarter": [
+    "next quarter",
+    "sometime next quarter"
+   ]
+  },
+  "eveningWords": [
+   "tonight",
+   "this evening"
+  ],
+  "morningWords": [
+   "this morning"
+  ],
+  "afternoonWords": [
+   "this afternoon"
+  ],
+  "partWords": {
+   "morning": [
+    "morning"
+   ],
+   "afternoon": [
+    "afternoon"
+   ],
+   "evening": [
+    "evening"
+   ]
+  },
+  "nextBefore": [
+   "next"
+  ],
+  "nextAfter": [],
+  "thisBefore": [
+   "this"
+  ],
+  "inWords": [
+   "in"
+  ],
+  "oneWords": [
+   "a",
+   "an",
+   "one"
+  ],
+  "units": {
+   "minute": [
+    "minute",
+    "minutes",
+    "min",
+    "mins"
+   ],
+   "hour": [
+    "hour",
+    "hours",
+    "hr",
+    "hrs"
+   ],
+   "day": [
+    "day",
+    "days"
+   ],
+   "week": [
+    "week",
+    "weeks",
+    "wk",
+    "wks"
+   ],
+   "month": [
+    "month",
+    "months"
+   ],
+   "year": [
+    "year",
+    "years",
+    "yr",
+    "yrs"
+   ]
+  },
+  "ofWords": [
+   "of"
+  ],
+  "atWords": [
+   "at"
+  ],
+  "hourWords": [
+   "o'clock"
+  ],
+  "hourSuffixH": false,
+  "timeWords": {
+   "noon": "12:00",
+   "midday": "12:00",
+   "midnight": "00:00"
+  },
+  "am": [
+   "am",
+   "a.m."
+  ],
+  "pm": [
+   "pm",
+   "p.m."
+  ],
+  "halfWords": [],
+  "guardedAbbreviations": [],
+  "every": [
+   "every",
+   "each"
+  ],
+  "everyOne": {
+   "daily": "day",
+   "weekly": "week",
+   "monthly": "month",
+   "yearly": "year",
+   "annually": "year"
+  },
+  "weekdayAll": [
+   "weekday",
+   "weekdays",
+   "workday",
+   "workdays"
+  ],
+  "ordinals": {
+   "first": 1,
+   "second": 2,
+   "third": 3,
+   "fourth": 4,
+   "last": -1
+  },
+  "ordinalArticles": [
+   "the"
+  ],
+  "ordinalOf": [
+   "of",
+   "in"
+  ],
+  "ofMonthWords": [
+   "of the month",
+   "of every month",
+   "of each month"
+  ],
+  "ordinalsBeforeWeekday": {},
+  "andWords": [
+   "and"
+  ],
+  "afterCompletion": [
+   "after completion",
+   "after done"
+  ],
+  "untilWords": [
+   "until",
+   "till"
+  ],
+  "timesWords": {
+   "before": [
+    "for"
+   ],
+   "after": [
+    "times"
+   ]
+  },
+  "everyOther": [
+   "every other"
+  ],
+  "everyOtherAround": {
+   "before": [],
+   "after": []
+  },
+  "weekOnWords": [
+   "on"
+  ],
+  "repeatWords": [
+   "and repeat",
+   "and repeating",
+   "and repeats",
+   "repeat",
+   "repeating",
+   "repeats",
+   "recurring",
+   "and then",
+   "then",
+   "and"
+  ],
+  "startWords": [
+   "starting",
+   "starting on",
+   "starting from",
+   "beginning",
+   "beginning on",
+   "from",
+   "as of"
+  ],
+  "monthTextBefore": [
+   "from",
+   "since",
+   "of",
+   "for"
+  ],
+  "remindWords": [
+   "remind me"
+  ],
+  "beforeWords": [
+   "before",
+   "earlier"
+  ],
+  "afterWords": [
+   "after",
+   "later"
+  ],
+  "dueTimeWords": [
+   "at due time"
+  ]
+ },
+ "de": {
+  "code": "de",
+  "dayMonthOrder": "DM",
+  "dayWords": {
+   "heute": 0,
+   "heute abend": 0,
+   "morgen": 1,
+   "ubermorgen": 2
+  },
+  "weekdays": [
+   [
+    "montag",
+    "mo."
+   ],
+   [
+    "dienstag",
+    "di."
+   ],
+   [
+    "mittwoch",
+    "mi."
+   ],
+   [
+    "donnerstag",
+    "do."
+   ],
+   [
+    "freitag",
+    "fr."
+   ],
+   [
+    "samstag",
+    "sonnabend",
+    "sa."
+   ],
+   [
+    "sonntag",
+    "so."
+   ]
+  ],
+  "months": [
+   {
+    "names": [
+     "januar",
+     "janner"
+    ],
+    "abbr": [
+     "jan"
+    ]
+   },
+   {
+    "names": [
+     "februar"
+    ],
+    "abbr": [
+     "feb"
+    ]
+   },
+   {
+    "names": [
+     "marz"
+    ],
+    "abbr": [
+     "mar",
+     "mrz"
+    ]
+   },
+   {
+    "names": [
+     "april"
+    ],
+    "abbr": [
+     "apr"
+    ]
+   },
+   {
+    "names": [
+     "mai"
+    ],
+    "abbr": []
+   },
+   {
+    "names": [
+     "juni"
+    ],
+    "abbr": [
+     "jun"
+    ]
+   },
+   {
+    "names": [
+     "juli"
+    ],
+    "abbr": [
+     "jul"
+    ]
+   },
+   {
+    "names": [
+     "august"
+    ],
+    "abbr": [
+     "aug"
+    ]
+   },
+   {
+    "names": [
+     "september"
+    ],
+    "abbr": [
+     "sep",
+     "sept"
+    ]
+   },
+   {
+    "names": [
+     "oktober"
+    ],
+    "abbr": [
+     "okt"
+    ]
+   },
+   {
+    "names": [
+     "november"
+    ],
+    "abbr": [
+     "nov"
+    ]
+   },
+   {
+    "names": [
+     "dezember"
+    ],
+    "abbr": [
+     "dez"
+    ]
+   }
+  ],
+  "before": [
+   "am",
+   "bis"
+  ],
+  "deadlineWords": [
+   "frist",
+   "deadline"
+  ],
+  "byWords": [
+   "bis"
+  ],
+  "somedayWords": [
+   "irgendwann"
+  ],
+  "sectorPhrases": {
+   "this-week": [
+    "diese woche",
+    "irgendwann diese woche"
+   ],
+   "next-week": [
+    "irgendwann nachste woche"
+   ],
+   "this-month": [
+    "diesen monat",
+    "irgendwann diesen monat"
+   ],
+   "next-month": [
+    "irgendwann nachsten monat"
+   ],
+   "this-quarter": [
+    "dieses quartal",
+    "irgendwann dieses quartal"
+   ],
+   "next-quarter": [
+    "nachstes quartal",
+    "im nachsten quartal",
+    "irgendwann nachstes quartal"
+   ]
+  },
+  "eveningWords": [
+   "heute abend"
+  ],
+  "morningWords": [
+   "heute morgen",
+   "heute fruh",
+   "heute vormittag"
+  ],
+  "afternoonWords": [
+   "heute nachmittag"
+  ],
+  "partWords": {
+   "morning": [
+    "fruh",
+    "vormittag"
+   ],
+   "afternoon": [
+    "nachmittag"
+   ],
+   "evening": [
+    "abend"
+   ]
+  },
+  "nextBefore": [
+   "nachsten",
+   "nachste",
+   "nachstes",
+   "kommenden",
+   "kommende"
+  ],
+  "nextAfter": [],
+  "thisBefore": [
+   "diesen",
+   "diese",
+   "dieses"
+  ],
+  "inWords": [
+   "in"
+  ],
+  "oneWords": [
+   "einem",
+   "einer",
+   "eine",
+   "ein"
+  ],
+  "units": {
+   "minute": [
+    "minute",
+    "minuten",
+    "min"
+   ],
+   "hour": [
+    "stunde",
+    "stunden",
+    "std"
+   ],
+   "day": [
+    "tag",
+    "tage",
+    "tagen"
+   ],
+   "week": [
+    "woche",
+    "wochen"
+   ],
+   "month": [
+    "monat",
+    "monate",
+    "monaten"
+   ],
+   "year": [
+    "jahr",
+    "jahre",
+    "jahren"
+   ]
+  },
+  "ofWords": [],
+  "atWords": [
+   "um"
+  ],
+  "hourWords": [
+   "uhr"
+  ],
+  "hourSuffixH": false,
+  "timeWords": {
+   "mittag": "12:00",
+   "mittags": "12:00",
+   "mitternacht": "00:00"
+  },
+  "am": [],
+  "pm": [],
+  "halfWords": [],
+  "guardedAbbreviations": [],
+  "every": [
+   "jeden",
+   "jede",
+   "jedes",
+   "alle"
+  ],
+  "everyOne": {
+   "taglich": "day",
+   "wochentlich": "week",
+   "monatlich": "month",
+   "jahrlich": "year",
+   "werktags": "weekday"
+  },
+  "weekdayAll": [
+   "werktag",
+   "werktage",
+   "arbeitstag",
+   "arbeitstage"
+  ],
+  "ordinals": {
+   "ersten": 1,
+   "erste": 1,
+   "erster": 1,
+   "zweiten": 2,
+   "zweite": 2,
+   "dritten": 3,
+   "dritte": 3,
+   "vierten": 4,
+   "vierte": 4,
+   "letzten": -1,
+   "letzte": -1
+  },
+  "ordinalArticles": [
+   "den"
+  ],
+  "ordinalOf": [
+   "im"
+  ],
+  "ofMonthWords": [
+   "im monat",
+   "des monats",
+   "jeden monats",
+   "jedes monats"
+  ],
+  "ordinalsBeforeWeekday": {},
+  "andWords": [
+   "und"
+  ],
+  "afterCompletion": [
+   "nach erledigung",
+   "nach abschluss"
+  ],
+  "untilWords": [
+   "bis zum",
+   "bis"
+  ],
+  "timesWords": {
+   "before": [],
+   "after": [
+    "mal"
+   ]
+  },
+  "everyOther": [
+   "jeden zweiten",
+   "jede zweite",
+   "jedes zweite",
+   "alle zwei"
+  ],
+  "everyOtherAround": {
+   "before": [],
+   "after": []
+  },
+  "weekOnWords": [
+   "am",
+   "jeweils am"
+  ],
+  "repeatWords": [
+   "und wiederholen",
+   "und wiederhole",
+   "wiederholen",
+   "wiederhole",
+   "wiederholt",
+   "und dann",
+   "dann",
+   "und"
+  ],
+  "startWords": [
+   "ab",
+   "ab dem",
+   "beginnend",
+   "beginnend am",
+   "beginnend ab"
+  ],
+  "monthTextBefore": [
+   "seit",
+   "von",
+   "vom",
+   "ab",
+   "fur"
+  ],
+  "remindWords": [
+   "erinnere mich",
+   "erinner mich"
+  ],
+  "beforeWords": [
+   "vorher",
+   "davor",
+   "fruher"
+  ],
+  "afterWords": [
+   "danach",
+   "nachher",
+   "spater"
+  ],
+  "dueTimeWords": [
+   "zur falligkeit",
+   "zur faelligkeit",
+   "bei falligkeit",
+   "bei faelligkeit"
+  ]
+ },
+ "fr": {
+  "code": "fr",
+  "dayMonthOrder": "DM",
+  "dayWords": {
+   "aujourd'hui": 0,
+   "ce soir": 0,
+   "demain": 1,
+   "apres-demain": 2,
+   "apres demain": 2
+  },
+  "weekdays": [
+   [
+    "lundi",
+    "lun"
+   ],
+   [
+    "mardi",
+    "mar"
+   ],
+   [
+    "mercredi",
+    "mer"
+   ],
+   [
+    "jeudi",
+    "jeu"
+   ],
+   [
+    "vendredi",
+    "ven"
+   ],
+   [
+    "samedi",
+    "sam"
+   ],
+   [
+    "dimanche",
+    "dim"
+   ]
+  ],
+  "months": [
+   {
+    "names": [
+     "janvier"
+    ],
+    "abbr": [
+     "janv"
+    ]
+   },
+   {
+    "names": [
+     "fevrier"
+    ],
+    "abbr": [
+     "fevr",
+     "fev"
+    ]
+   },
+   {
+    "names": [
+     "mars"
+    ],
+    "abbr": []
+   },
+   {
+    "names": [
+     "avril"
+    ],
+    "abbr": [
+     "avr"
+    ]
+   },
+   {
+    "names": [
+     "mai"
+    ],
+    "abbr": []
+   },
+   {
+    "names": [
+     "juin"
+    ],
+    "abbr": []
+   },
+   {
+    "names": [
+     "juillet"
+    ],
+    "abbr": [
+     "juil"
+    ]
+   },
+   {
+    "names": [
+     "aout"
+    ],
+    "abbr": []
+   },
+   {
+    "names": [
+     "septembre"
+    ],
+    "abbr": [
+     "sept"
+    ]
+   },
+   {
+    "names": [
+     "octobre"
+    ],
+    "abbr": [
+     "oct"
+    ]
+   },
+   {
+    "names": [
+     "novembre"
+    ],
+    "abbr": [
+     "nov"
+    ]
+   },
+   {
+    "names": [
+     "decembre"
+    ],
+    "abbr": [
+     "dec"
+    ]
+   }
+  ],
+  "before": [
+   "le",
+   "pour"
+  ],
+  "deadlineWords": [
+   "echeance",
+   "deadline"
+  ],
+  "byWords": [],
+  "somedayWords": [
+   "un jour"
+  ],
+  "sectorPhrases": {
+   "this-week": [
+    "cette semaine",
+    "dans le courant de la semaine"
+   ],
+   "next-week": [
+    "dans le courant de la semaine prochaine"
+   ],
+   "this-month": [
+    "ce mois-ci",
+    "dans le courant du mois"
+   ],
+   "next-month": [
+    "dans le courant du mois prochain"
+   ],
+   "this-quarter": [
+    "ce trimestre",
+    "dans le courant du trimestre"
+   ],
+   "next-quarter": [
+    "le trimestre prochain",
+    "dans le courant du trimestre prochain"
+   ]
+  },
+  "eveningWords": [
+   "ce soir"
+  ],
+  "morningWords": [
+   "ce matin"
+  ],
+  "afternoonWords": [
+   "cet apres-midi",
+   "cette apres-midi"
+  ],
+  "partWords": {
+   "morning": [
+    "matin"
+   ],
+   "afternoon": [
+    "apres-midi"
+   ],
+   "evening": [
+    "soir"
+   ]
+  },
+  "nextBefore": [],
+  "nextAfter": [
+   "prochain",
+   "prochaine"
+  ],
+  "thisBefore": [
+   "ce",
+   "cette"
+  ],
+  "inWords": [
+   "dans"
+  ],
+  "oneWords": [
+   "un",
+   "une"
+  ],
+  "units": {
+   "minute": [
+    "minute",
+    "minutes",
+    "min"
+   ],
+   "hour": [
+    "heure",
+    "heures"
+   ],
+   "day": [
+    "jour",
+    "jours"
+   ],
+   "week": [
+    "semaine",
+    "semaines"
+   ],
+   "month": [
+    "mois"
+   ],
+   "year": [
+    "an",
+    "ans",
+    "annee",
+    "annees"
+   ]
+  },
+  "ofWords": [],
+  "atWords": [
+   "a",
+   "a"
+  ],
+  "hourWords": [
+   "heures",
+   "heure"
+  ],
+  "hourSuffixH": true,
+  "timeWords": {
+   "midi": "12:00",
+   "minuit": "00:00"
+  },
+  "am": [],
+  "pm": [],
+  "halfWords": [],
+  "guardedAbbreviations": [],
+  "every": [
+   "tous les",
+   "toutes les",
+   "chaque"
+  ],
+  "everyOne": {
+   "quotidiennement": "day",
+   "hebdomadairement": "week",
+   "mensuellement": "month",
+   "annuellement": "year"
+  },
+  "weekdayAll": [
+   "jour ouvre",
+   "jours ouvres",
+   "jour ouvrable",
+   "jours ouvrables"
+  ],
+  "ordinals": {
+   "premier": 1,
+   "premiere": 1,
+   "deuxieme": 2,
+   "second": 2,
+   "seconde": 2,
+   "troisieme": 3,
+   "quatrieme": 4,
+   "dernier": -1,
+   "derniere": -1
+  },
+  "ordinalArticles": [],
+  "ordinalOf": [
+   "de"
+  ],
+  "ofMonthWords": [
+   "du mois",
+   "de chaque mois",
+   "de tous les mois"
+  ],
+  "ordinalsBeforeWeekday": {},
+  "andWords": [
+   "et"
+  ],
+  "afterCompletion": [
+   "apres achevement",
+   "apres completion"
+  ],
+  "untilWords": [
+   "jusqu'au",
+   "jusqu'a"
+  ],
+  "timesWords": {
+   "before": [
+    "pendant"
+   ],
+   "after": [
+    "fois"
+   ]
+  },
+  "everyOther": [
+   "tous les deux",
+   "toutes les deux"
+  ],
+  "everyOtherAround": {
+   "before": [
+    "un",
+    "une"
+   ],
+   "after": [
+    "sur deux"
+   ]
+  },
+  "weekOnWords": [
+   "le"
+  ],
+  "repeatWords": [
+   "et repeter",
+   "et repete",
+   "repeter",
+   "repete",
+   "et ensuite",
+   "ensuite",
+   "et puis",
+   "puis",
+   "et"
+  ],
+  "startWords": [
+   "a partir de",
+   "a partir du",
+   "des",
+   "des le",
+   "en commencant",
+   "commencant"
+  ],
+  "monthTextBefore": [
+   "depuis",
+   "de",
+   "du",
+   "des"
+  ],
+  "remindWords": [
+   "rappelle-moi",
+   "rappelle moi"
+  ],
+  "beforeWords": [
+   "avant",
+   "plus tot"
+  ],
+  "afterWords": [
+   "apres",
+   "plus tard"
+  ],
+  "dueTimeWords": [
+   "a l'echeance"
+  ]
+ },
+ "it": {
+  "code": "it",
+  "dayMonthOrder": "DM",
+  "dayWords": {
+   "oggi": 0,
+   "stasera": 0,
+   "domani": 1,
+   "dopodomani": 2
+  },
+  "weekdays": [
+   [
+    "lunedi",
+    "lun"
+   ],
+   [
+    "martedi",
+    "mar"
+   ],
+   [
+    "mercoledi",
+    "mer"
+   ],
+   [
+    "giovedi",
+    "gio"
+   ],
+   [
+    "venerdi",
+    "ven"
+   ],
+   [
+    "sabato",
+    "sab"
+   ],
+   [
+    "domenica",
+    "dom"
+   ]
+  ],
+  "months": [
+   {
+    "names": [
+     "gennaio"
+    ],
+    "abbr": [
+     "gen"
+    ]
+   },
+   {
+    "names": [
+     "febbraio"
+    ],
+    "abbr": [
+     "feb"
+    ]
+   },
+   {
+    "names": [
+     "marzo"
+    ],
+    "abbr": []
+   },
+   {
+    "names": [
+     "aprile"
+    ],
+    "abbr": [
+     "apr"
+    ]
+   },
+   {
+    "names": [
+     "maggio"
+    ],
+    "abbr": [
+     "mag"
+    ]
+   },
+   {
+    "names": [
+     "giugno"
+    ],
+    "abbr": [
+     "giu"
+    ]
+   },
+   {
+    "names": [
+     "luglio"
+    ],
+    "abbr": [
+     "lug"
+    ]
+   },
+   {
+    "names": [
+     "agosto"
+    ],
+    "abbr": [
+     "ago"
+    ]
+   },
+   {
+    "names": [
+     "settembre"
+    ],
+    "abbr": [
+     "set",
+     "sett"
+    ]
+   },
+   {
+    "names": [
+     "ottobre"
+    ],
+    "abbr": [
+     "ott"
+    ]
+   },
+   {
+    "names": [
+     "novembre"
+    ],
+    "abbr": [
+     "nov"
+    ]
+   },
+   {
+    "names": [
+     "dicembre"
+    ],
+    "abbr": [
+     "dic"
+    ]
+   }
+  ],
+  "before": [
+   "il",
+   "entro",
+   "per"
+  ],
+  "deadlineWords": [
+   "scadenza"
+  ],
+  "byWords": [
+   "entro"
+  ],
+  "somedayWords": [
+   "prima o poi"
+  ],
+  "sectorPhrases": {
+   "this-week": [
+    "questa settimana",
+    "nel corso della settimana"
+   ],
+   "next-week": [
+    "nel corso della prossima settimana",
+    "nel corso della settimana prossima"
+   ],
+   "this-month": [
+    "questo mese",
+    "nel corso del mese"
+   ],
+   "next-month": [
+    "nel corso del prossimo mese",
+    "nel corso del mese prossimo"
+   ],
+   "this-quarter": [
+    "questo trimestre",
+    "nel corso del trimestre"
+   ],
+   "next-quarter": [
+    "il prossimo trimestre",
+    "nel corso del prossimo trimestre"
+   ]
+  },
+  "eveningWords": [
+   "stasera"
+  ],
+  "morningWords": [
+   "stamattina",
+   "stamani",
+   "questa mattina"
+  ],
+  "afternoonWords": [
+   "oggi pomeriggio",
+   "questo pomeriggio"
+  ],
+  "partWords": {
+   "morning": [
+    "mattina"
+   ],
+   "afternoon": [
+    "pomeriggio"
+   ],
+   "evening": [
+    "sera"
+   ]
+  },
+  "nextBefore": [
+   "prossimo",
+   "prossima"
+  ],
+  "nextAfter": [
+   "prossimo",
+   "prossima"
+  ],
+  "thisBefore": [
+   "questo",
+   "questa"
+  ],
+  "inWords": [
+   "tra",
+   "fra"
+  ],
+  "oneWords": [
+   "un",
+   "una",
+   "uno"
+  ],
+  "units": {
+   "minute": [
+    "minuto",
+    "minuti",
+    "min"
+   ],
+   "hour": [
+    "ora",
+    "ore"
+   ],
+   "day": [
+    "giorno",
+    "giorni"
+   ],
+   "week": [
+    "settimana",
+    "settimane"
+   ],
+   "month": [
+    "mese",
+    "mesi"
+   ],
+   "year": [
+    "anno",
+    "anni"
+   ]
+  },
+  "ofWords": [],
+  "atWords": [
+   "alle",
+   "all",
+   "all'"
+  ],
+  "hourWords": [],
+  "hourSuffixH": false,
+  "timeWords": {
+   "mezzogiorno": "12:00",
+   "mezzanotte": "00:00"
+  },
+  "am": [],
+  "pm": [],
+  "halfWords": [],
+  "guardedAbbreviations": [],
+  "every": [
+   "ogni",
+   "tutti i",
+   "tutte le"
+  ],
+  "everyOne": {
+   "quotidianamente": "day",
+   "giornalmente": "day",
+   "settimanalmente": "week",
+   "mensilmente": "month",
+   "annualmente": "year",
+   "a giorni alterni": "2 days",
+   "a settimane alterne": "2 weeks",
+   "a mesi alterni": "2 months",
+   "ad anni alterni": "2 years"
+  },
+  "weekdayAll": [
+   "giorno feriale",
+   "giorni feriali",
+   "feriale",
+   "feriali"
+  ],
+  "ordinals": {
+   "primo": 1,
+   "prima": 1,
+   "secondo": 2,
+   "seconda": 2,
+   "terzo": 3,
+   "terza": 3,
+   "quarto": 4,
+   "quarta": 4,
+   "ultimo": -1,
+   "ultima": -1
+  },
+  "ordinalArticles": [],
+  "ordinalOf": [
+   "di"
+  ],
+  "ofMonthWords": [
+   "del mese",
+   "di ogni mese"
+  ],
+  "ordinalsBeforeWeekday": {},
+  "andWords": [
+   "e"
+  ],
+  "afterCompletion": [
+   "dopo il completamento",
+   "dopo completamento"
+  ],
+  "untilWords": [
+   "fino al",
+   "fino a"
+  ],
+  "timesWords": {
+   "before": [
+    "per"
+   ],
+   "after": [
+    "volte"
+   ]
+  },
+  "everyOther": [
+   "ogni due"
+  ],
+  "everyOtherAround": {
+   "before": [],
+   "after": []
+  },
+  "weekOnWords": [
+   "il",
+   "di"
+  ],
+  "repeatWords": [
+   "e ripeti",
+   "e ripetere",
+   "ripeti",
+   "ripetere",
+   "e poi",
+   "poi",
+   "e"
+  ],
+  "startWords": [
+   "a partire da",
+   "a partire dal",
+   "a partire dalla",
+   "da",
+   "dal",
+   "dalla",
+   "iniziando",
+   "iniziando da",
+   "cominciando da"
+  ],
+  "monthTextBefore": [
+   "da",
+   "dal",
+   "di",
+   "del"
+  ],
+  "remindWords": [
+   "ricordamelo",
+   "ricordami"
+  ],
+  "beforeWords": [
+   "prima"
+  ],
+  "afterWords": [
+   "dopo"
+  ],
+  "dueTimeWords": [
+   "alla scadenza"
+  ]
+ },
+ "es": {
+  "code": "es",
+  "dayMonthOrder": "DM",
+  "dayWords": {
+   "hoy": 0,
+   "esta noche": 0,
+   "manana": 1,
+   "pasado manana": 2
+  },
+  "weekdays": [
+   [
+    "lunes",
+    "lun"
+   ],
+   [
+    "martes",
+    "mar"
+   ],
+   [
+    "miercoles",
+    "mie",
+    "mie"
+   ],
+   [
+    "jueves",
+    "jue"
+   ],
+   [
+    "viernes",
+    "vie"
+   ],
+   [
+    "sabado",
+    "sab"
+   ],
+   [
+    "domingo",
+    "dom"
+   ]
+  ],
+  "months": [
+   {
+    "names": [
+     "enero"
+    ],
+    "abbr": [
+     "ene"
+    ]
+   },
+   {
+    "names": [
+     "febrero"
+    ],
+    "abbr": [
+     "feb"
+    ]
+   },
+   {
+    "names": [
+     "marzo"
+    ],
+    "abbr": []
+   },
+   {
+    "names": [
+     "abril"
+    ],
+    "abbr": [
+     "abr"
+    ]
+   },
+   {
+    "names": [
+     "mayo"
+    ],
+    "abbr": []
+   },
+   {
+    "names": [
+     "junio"
+    ],
+    "abbr": []
+   },
+   {
+    "names": [
+     "julio"
+    ],
+    "abbr": []
+   },
+   {
+    "names": [
+     "agosto"
+    ],
+    "abbr": [
+     "ago"
+    ]
+   },
+   {
+    "names": [
+     "septiembre",
+     "setiembre"
+    ],
+    "abbr": [
+     "sep",
+     "sept",
+     "set"
+    ]
+   },
+   {
+    "names": [
+     "octubre"
+    ],
+    "abbr": [
+     "oct"
+    ]
+   },
+   {
+    "names": [
+     "noviembre"
+    ],
+    "abbr": [
+     "nov"
+    ]
+   },
+   {
+    "names": [
+     "diciembre"
+    ],
+    "abbr": [
+     "dic"
+    ]
+   }
+  ],
+  "before": [
+   "el",
+   "para"
+  ],
+  "deadlineWords": [
+   "fecha limite",
+   "plazo"
+  ],
+  "byWords": [],
+  "somedayWords": [
+   "algun dia"
+  ],
+  "sectorPhrases": {
+   "this-week": [
+    "esta semana",
+    "en algun momento de esta semana"
+   ],
+   "next-week": [
+    "en algun momento de la proxima semana",
+    "en algun momento de la semana que viene"
+   ],
+   "this-month": [
+    "este mes",
+    "en algun momento de este mes"
+   ],
+   "next-month": [
+    "en algun momento del proximo mes",
+    "en algun momento del mes que viene"
+   ],
+   "this-quarter": [
+    "este trimestre",
+    "en algun momento de este trimestre"
+   ],
+   "next-quarter": [
+    "el proximo trimestre",
+    "en algun momento del proximo trimestre"
+   ]
+  },
+  "eveningWords": [
+   "esta noche"
+  ],
+  "morningWords": [
+   "esta manana"
+  ],
+  "afternoonWords": [
+   "esta tarde"
+  ],
+  "partWords": {
+   "morning": [
+    "por la manana"
+   ],
+   "afternoon": [
+    "por la tarde"
+   ],
+   "evening": [
+    "por la noche"
+   ]
+  },
+  "nextBefore": [
+   "proximo",
+   "proxima"
+  ],
+  "nextAfter": [
+   "que viene",
+   "proximo",
+   "proxima"
+  ],
+  "thisBefore": [
+   "este",
+   "esta"
+  ],
+  "inWords": [
+   "en",
+   "dentro de"
+  ],
+  "oneWords": [
+   "un",
+   "una"
+  ],
+  "units": {
+   "minute": [
+    "minuto",
+    "minutos",
+    "min"
+   ],
+   "hour": [
+    "hora",
+    "horas"
+   ],
+   "day": [
+    "dia",
+    "dias"
+   ],
+   "week": [
+    "semana",
+    "semanas"
+   ],
+   "month": [
+    "mes",
+    "meses"
+   ],
+   "year": [
+    "ano",
+    "anos"
+   ]
+  },
+  "ofWords": [
+   "de"
+  ],
+  "atWords": [
+   "a las",
+   "a la"
+  ],
+  "hourWords": [
+   "horas",
+   "hs"
+  ],
+  "hourSuffixH": true,
+  "timeWords": {
+   "mediodia": "12:00",
+   "medianoche": "00:00"
+  },
+  "am": [],
+  "pm": [],
+  "halfWords": [],
+  "guardedAbbreviations": [],
+  "every": [
+   "cada",
+   "todos los",
+   "todas las"
+  ],
+  "everyOne": {
+   "diariamente": "day",
+   "semanalmente": "week",
+   "mensualmente": "month",
+   "anualmente": "year"
+  },
+  "weekdayAll": [
+   "dia laborable",
+   "dias laborables",
+   "laborable",
+   "laborables"
+  ],
+  "ordinals": {
+   "primer": 1,
+   "primero": 1,
+   "primera": 1,
+   "segundo": 2,
+   "segunda": 2,
+   "tercer": 3,
+   "tercero": 3,
+   "tercera": 3,
+   "cuarto": 4,
+   "cuarta": 4,
+   "ultimo": -1,
+   "ultima": -1
+  },
+  "ordinalArticles": [],
+  "ordinalOf": [
+   "de"
+  ],
+  "ofMonthWords": [
+   "del mes",
+   "de cada mes"
+  ],
+  "ordinalsBeforeWeekday": {},
+  "andWords": [
+   "y"
+  ],
+  "afterCompletion": [
+   "despues de completar",
+   "tras completar"
+  ],
+  "untilWords": [
+   "hasta el",
+   "hasta"
+  ],
+  "timesWords": {
+   "before": [
+    "durante"
+   ],
+   "after": [
+    "veces"
+   ]
+  },
+  "everyOther": [
+   "cada dos"
+  ],
+  "everyOtherAround": {
+   "before": [],
+   "after": []
+  },
+  "weekOnWords": [
+   "el",
+   "los"
+  ],
+  "repeatWords": [
+   "y repetir",
+   "y repite",
+   "repetir",
+   "repite",
+   "y luego",
+   "luego",
+   "y despues",
+   "despues",
+   "y"
+  ],
+  "startWords": [
+   "a partir de",
+   "a partir del",
+   "desde",
+   "desde el",
+   "empezando",
+   "empezando el",
+   "comenzando",
+   "comenzando el"
+  ],
+  "monthTextBefore": [
+   "desde",
+   "de",
+   "del"
+  ],
+  "remindWords": [
+   "recuerdame"
+  ],
+  "beforeWords": [
+   "antes"
+  ],
+  "afterWords": [
+   "despues"
+  ],
+  "dueTimeWords": [
+   "a la hora"
+  ]
+ },
+ "pt": {
+  "code": "pt",
+  "dayMonthOrder": "DM",
+  "dayWords": {
+   "hoje": 0,
+   "hoje a noite": 0,
+   "amanha": 1,
+   "depois de amanha": 2
+  },
+  "weekdays": [
+   [
+    "segunda-feira",
+    "segunda",
+    "seg"
+   ],
+   [
+    "terca-feira",
+    "terca",
+    "ter"
+   ],
+   [
+    "quarta-feira",
+    "quarta",
+    "qua"
+   ],
+   [
+    "quinta-feira",
+    "quinta",
+    "qui"
+   ],
+   [
+    "sexta-feira",
+    "sexta",
+    "sex"
+   ],
+   [
+    "sabado",
+    "sab"
+   ],
+   [
+    "domingo",
+    "dom"
+   ]
+  ],
+  "months": [
+   {
+    "names": [
+     "janeiro"
+    ],
+    "abbr": [
+     "jan"
+    ]
+   },
+   {
+    "names": [
+     "fevereiro"
+    ],
+    "abbr": [
+     "fev"
+    ]
+   },
+   {
+    "names": [
+     "marco"
+    ],
+    "abbr": []
+   },
+   {
+    "names": [
+     "abril"
+    ],
+    "abbr": [
+     "abr"
+    ]
+   },
+   {
+    "names": [
+     "maio"
+    ],
+    "abbr": []
+   },
+   {
+    "names": [
+     "junho"
+    ],
+    "abbr": []
+   },
+   {
+    "names": [
+     "julho"
+    ],
+    "abbr": []
+   },
+   {
+    "names": [
+     "agosto"
+    ],
+    "abbr": [
+     "ago"
+    ]
+   },
+   {
+    "names": [
+     "setembro"
+    ],
+    "abbr": [
+     "set"
+    ]
+   },
+   {
+    "names": [
+     "outubro"
+    ],
+    "abbr": [
+     "out"
+    ]
+   },
+   {
+    "names": [
+     "novembro"
+    ],
+    "abbr": [
+     "nov"
+    ]
+   },
+   {
+    "names": [
+     "dezembro"
+    ],
+    "abbr": [
+     "dez"
+    ]
+   }
+  ],
+  "before": [
+   "na",
+   "no",
+   "ate",
+   "para"
+  ],
+  "deadlineWords": [
+   "prazo"
+  ],
+  "byWords": [
+   "ate"
+  ],
+  "somedayWords": [
+   "algum dia"
+  ],
+  "sectorPhrases": {
+   "this-week": [
+    "esta semana",
+    "nesta semana",
+    "em algum momento desta semana"
+   ],
+   "next-week": [
+    "em algum momento da proxima semana"
+   ],
+   "this-month": [
+    "este mes",
+    "neste mes",
+    "em algum momento deste mes"
+   ],
+   "next-month": [
+    "em algum momento do proximo mes"
+   ],
+   "this-quarter": [
+    "este trimestre",
+    "neste trimestre",
+    "em algum momento deste trimestre"
+   ],
+   "next-quarter": [
+    "no proximo trimestre",
+    "em algum momento do proximo trimestre"
+   ]
+  },
+  "eveningWords": [
+   "hoje a noite"
+  ],
+  "morningWords": [
+   "esta manha",
+   "hoje de manha"
+  ],
+  "afternoonWords": [
+   "esta tarde",
+   "hoje a tarde"
+  ],
+  "partWords": {
+   "morning": [
+    "de manha"
+   ],
+   "afternoon": [
+    "a tarde"
+   ],
+   "evening": [
+    "a noite"
+   ]
+  },
+  "nextBefore": [
+   "proxima",
+   "proximo"
+  ],
+  "nextAfter": [
+   "que vem",
+   "proxima",
+   "proximo"
+  ],
+  "thisBefore": [
+   "esta",
+   "este",
+   "nesta",
+   "neste"
+  ],
+  "inWords": [
+   "em",
+   "daqui a"
+  ],
+  "oneWords": [
+   "um",
+   "uma"
+  ],
+  "units": {
+   "minute": [
+    "minuto",
+    "minutos",
+    "min"
+   ],
+   "hour": [
+    "hora",
+    "horas"
+   ],
+   "day": [
+    "dia",
+    "dias"
+   ],
+   "week": [
+    "semana",
+    "semanas"
+   ],
+   "month": [
+    "mes",
+    "meses"
+   ],
+   "year": [
+    "ano",
+    "anos"
+   ]
+  },
+  "ofWords": [
+   "de"
+  ],
+  "atWords": [
+   "as",
+   "as",
+   "a"
+  ],
+  "hourWords": [
+   "horas"
+  ],
+  "hourSuffixH": true,
+  "timeWords": {
+   "meio-dia": "12:00",
+   "meia-noite": "00:00"
+  },
+  "am": [],
+  "pm": [],
+  "halfWords": [],
+  "guardedAbbreviations": [],
+  "every": [
+   "toda",
+   "todo",
+   "todas as",
+   "todos os",
+   "cada"
+  ],
+  "everyOne": {
+   "diariamente": "day",
+   "semanalmente": "week",
+   "mensalmente": "month",
+   "anualmente": "year"
+  },
+  "weekdayAll": [
+   "dia util",
+   "dias uteis"
+  ],
+  "ordinals": {
+   "primeiro": 1,
+   "primeira": 1,
+   "segundo": 2,
+   "terceiro": 3,
+   "terceira": 3,
+   "quarto": 4,
+   "ultimo": -1,
+   "ultima": -1
+  },
+  "ordinalArticles": [],
+  "ordinalOf": [
+   "de"
+  ],
+  "ofMonthWords": [
+   "do mes",
+   "de cada mes",
+   "de todo mes",
+   "de todo o mes"
+  ],
+  "ordinalsBeforeWeekday": {
+   "segunda": 2,
+   "quarta": 4
+  },
+  "andWords": [
+   "e"
+  ],
+  "afterCompletion": [
+   "apos a conclusao",
+   "apos conclusao",
+   "depois de concluir"
+  ],
+  "untilWords": [
+   "ate o",
+   "ate ao",
+   "ate"
+  ],
+  "timesWords": {
+   "before": [
+    "por"
+   ],
+   "after": [
+    "vezes"
+   ]
+  },
+  "everyOther": [
+   "a cada dois",
+   "a cada duas",
+   "cada dois",
+   "cada duas"
+  ],
+  "everyOtherAround": {
+   "before": [],
+   "after": []
+  },
+  "weekOnWords": [
+   "na",
+   "no",
+   "as",
+   "aos"
+  ],
+  "repeatWords": [
+   "e repetir",
+   "e repete",
+   "repetir",
+   "repete",
+   "e depois",
+   "depois",
+   "e"
+  ],
+  "startWords": [
+   "a partir de",
+   "a partir do",
+   "a partir da",
+   "desde",
+   "desde o",
+   "desde a",
+   "comecando",
+   "comecando em",
+   "comecando no",
+   "comecando na"
+  ],
+  "monthTextBefore": [
+   "desde",
+   "de",
+   "do"
+  ],
+  "remindWords": [
+   "lembre-me",
+   "lembra-me",
+   "me lembre"
+  ],
+  "beforeWords": [
+   "antes"
+  ],
+  "afterWords": [
+   "depois",
+   "apos"
+  ],
+  "dueTimeWords": [
+   "na hora"
+  ]
+ },
+ "nl": {
+  "code": "nl",
+  "dayMonthOrder": "DM",
+  "dayWords": {
+   "vandaag": 0,
+   "vanavond": 0,
+   "morgen": 1,
+   "overmorgen": 2
+  },
+  "weekdays": [
+   [
+    "maandag",
+    "ma"
+   ],
+   [
+    "dinsdag",
+    "di"
+   ],
+   [
+    "woensdag",
+    "wo"
+   ],
+   [
+    "donderdag",
+    "do"
+   ],
+   [
+    "vrijdag",
+    "vr"
+   ],
+   [
+    "zaterdag",
+    "za"
+   ],
+   [
+    "zondag",
+    "zo"
+   ]
+  ],
+  "months": [
+   {
+    "names": [
+     "januari"
+    ],
+    "abbr": [
+     "jan"
+    ]
+   },
+   {
+    "names": [
+     "februari"
+    ],
+    "abbr": [
+     "feb"
+    ]
+   },
+   {
+    "names": [
+     "maart"
+    ],
+    "abbr": [
+     "mrt",
+     "mar"
+    ]
+   },
+   {
+    "names": [
+     "april"
+    ],
+    "abbr": [
+     "apr"
+    ]
+   },
+   {
+    "names": [
+     "mei"
+    ],
+    "abbr": []
+   },
+   {
+    "names": [
+     "juni"
+    ],
+    "abbr": [
+     "jun"
+    ]
+   },
+   {
+    "names": [
+     "juli"
+    ],
+    "abbr": [
+     "jul"
+    ]
+   },
+   {
+    "names": [
+     "augustus"
+    ],
+    "abbr": [
+     "aug"
+    ]
+   },
+   {
+    "names": [
+     "september"
+    ],
+    "abbr": [
+     "sep",
+     "sept"
+    ]
+   },
+   {
+    "names": [
+     "oktober"
+    ],
+    "abbr": [
+     "okt"
+    ]
+   },
+   {
+    "names": [
+     "november"
+    ],
+    "abbr": [
+     "nov"
+    ]
+   },
+   {
+    "names": [
+     "december"
+    ],
+    "abbr": [
+     "dec"
+    ]
+   }
+  ],
+  "before": [
+   "op",
+   "uiterlijk"
+  ],
+  "deadlineWords": [
+   "deadline"
+  ],
+  "byWords": [
+   "uiterlijk"
+  ],
+  "somedayWords": [
+   "ooit"
+  ],
+  "sectorPhrases": {
+   "this-week": [
+    "deze week",
+    "ergens deze week"
+   ],
+   "next-week": [
+    "ergens volgende week"
+   ],
+   "this-month": [
+    "deze maand",
+    "ergens deze maand"
+   ],
+   "next-month": [
+    "ergens volgende maand"
+   ],
+   "this-quarter": [
+    "dit kwartaal",
+    "ergens dit kwartaal"
+   ],
+   "next-quarter": [
+    "volgend kwartaal",
+    "komend kwartaal",
+    "ergens volgend kwartaal"
+   ]
+  },
+  "eveningWords": [
+   "vanavond"
+  ],
+  "morningWords": [
+   "vanochtend",
+   "vanmorgen"
+  ],
+  "afternoonWords": [
+   "vanmiddag"
+  ],
+  "partWords": {
+   "morning": [
+    "ochtend",
+    "'s ochtends",
+    "'s morgens"
+   ],
+   "afternoon": [
+    "middag",
+    "'s middags"
+   ],
+   "evening": [
+    "avond",
+    "'s avonds"
+   ]
+  },
+  "nextBefore": [
+   "volgende",
+   "volgend"
+  ],
+  "nextAfter": [],
+  "thisBefore": [
+   "deze",
+   "dit",
+   "komende",
+   "aanstaande"
+  ],
+  "inWords": [
+   "over"
+  ],
+  "oneWords": [
+   "een",
+   "een"
+  ],
+  "units": {
+   "minute": [
+    "minuut",
+    "minuten",
+    "min"
+   ],
+   "hour": [
+    "uur",
+    "uren"
+   ],
+   "day": [
+    "dag",
+    "dagen"
+   ],
+   "week": [
+    "week",
+    "weken"
+   ],
+   "month": [
+    "maand",
+    "maanden"
+   ],
+   "year": [
+    "jaar",
+    "jaren"
+   ]
+  },
+  "ofWords": [],
+  "atWords": [
+   "om"
+  ],
+  "hourWords": [
+   "uur"
+  ],
+  "hourSuffixH": false,
+  "timeWords": {
+   "middernacht": "00:00"
+  },
+  "am": [
+   "'s ochtends",
+   "'s morgens",
+   "'s nachts"
+  ],
+  "pm": [
+   "'s middags",
+   "'s avonds"
+  ],
+  "halfWords": [
+   "half"
+  ],
+  "guardedAbbreviations": [
+   "ma",
+   "di",
+   "wo",
+   "do",
+   "vr",
+   "za",
+   "zo"
+  ],
+  "every": [
+   "elke",
+   "elk",
+   "iedere",
+   "ieder",
+   "om de"
+  ],
+  "everyOne": {
+   "dagelijks": "day",
+   "wekelijks": "week",
+   "tweewekelijks": "2 weeks",
+   "maandelijks": "month",
+   "jaarlijks": "year",
+   "op werkdagen": "weekday",
+   "doordeweeks": "weekday"
+  },
+  "weekdayAll": [
+   "werkdag",
+   "werkdagen",
+   "doordeweekse dag"
+  ],
+  "ordinals": {
+   "eerste": 1,
+   "tweede": 2,
+   "derde": 3,
+   "vierde": 4,
+   "laatste": -1
+  },
+  "ordinalArticles": [
+   "de"
+  ],
+  "ordinalOf": [
+   "van",
+   "in"
+  ],
+  "ofMonthWords": [
+   "van de maand",
+   "van elke maand",
+   "van iedere maand"
+  ],
+  "ordinalsBeforeWeekday": {},
+  "andWords": [
+   "en"
+  ],
+  "afterCompletion": [
+   "na voltooiing",
+   "na afronding"
+  ],
+  "untilWords": [
+   "tot en met",
+   "t/m",
+   "tot"
+  ],
+  "timesWords": {
+   "before": [],
+   "after": [
+    "keer",
+    "maal"
+   ]
+  },
+  "everyOther": [
+   "om de"
+  ],
+  "everyOtherAround": {
+   "before": [],
+   "after": []
+  },
+  "weekOnWords": [
+   "op"
+  ],
+  "repeatWords": [
+   "en herhaal",
+   "herhaal",
+   "herhalen",
+   "en dan",
+   "dan",
+   "en"
+  ],
+  "startWords": [
+   "vanaf",
+   "beginnend",
+   "beginnend op",
+   "te beginnen",
+   "te beginnen op",
+   "met ingang van"
+  ],
+  "monthTextBefore": [
+   "sinds",
+   "van",
+   "vanaf",
+   "voor",
+   "uit",
+   "over"
+  ],
+  "remindWords": [
+   "herinner me",
+   "herinner mij",
+   "herinnering"
+  ],
+  "beforeWords": [
+   "van tevoren",
+   "tevoren",
+   "vooraf",
+   "ervoor",
+   "eerder"
+  ],
+  "afterWords": [
+   "erna",
+   "daarna",
+   "later"
+  ],
+  "dueTimeWords": [
+   "op de vervaldatum",
+   "bij de deadline"
+  ]
+ },
+ "tr": {
+  "code": "tr",
+  "dayMonthOrder": "DM",
+  "dayWords": {
+   "bugun": 0,
+   "bu aksam": 0,
+   "yarın": 1,
+   "yarin": 1,
+   "obur gun": 2
+  },
+  "weekdays": [
+   [
+    "pazartesi",
+    "pzt"
+   ],
+   [
+    "salı",
+    "sali",
+    "sal"
+   ],
+   [
+    "carsamba",
+    "car"
+   ],
+   [
+    "persembe",
+    "per"
+   ],
+   [
+    "cuma",
+    "cum"
+   ],
+   [
+    "cumartesi",
+    "cmt"
+   ],
+   [
+    "pazar",
+    "paz"
+   ]
+  ],
+  "months": [
+   {
+    "names": [
+     "ocak"
+    ],
+    "abbr": [
+     "oca"
+    ]
+   },
+   {
+    "names": [
+     "subat"
+    ],
+    "abbr": [
+     "sub"
+    ]
+   },
+   {
+    "names": [
+     "mart"
+    ],
+    "abbr": [
+     "mar"
+    ]
+   },
+   {
+    "names": [
+     "nisan"
+    ],
+    "abbr": [
+     "nis"
+    ]
+   },
+   {
+    "names": [
+     "mayıs",
+     "mayis"
+    ],
+    "abbr": [
+     "may"
+    ]
+   },
+   {
+    "names": [
+     "haziran"
+    ],
+    "abbr": [
+     "haz"
+    ]
+   },
+   {
+    "names": [
+     "temmuz"
+    ],
+    "abbr": [
+     "tem"
+    ]
+   },
+   {
+    "names": [
+     "agustos"
+    ],
+    "abbr": [
+     "agu"
+    ]
+   },
+   {
+    "names": [
+     "eylul"
+    ],
+    "abbr": [
+     "eyl"
+    ]
+   },
+   {
+    "names": [
+     "ekim"
+    ],
+    "abbr": [
+     "eki"
+    ]
+   },
+   {
+    "names": [
+     "kasım",
+     "kasim"
+    ],
+    "abbr": [
+     "kas"
+    ]
+   },
+   {
+    "names": [
+     "aralık",
+     "aralik"
+    ],
+    "abbr": [
+     "ara"
+    ]
+   }
+  ],
+  "before": [],
+  "deadlineWords": [
+   "son teslim",
+   "son tarih"
+  ],
+  "byWords": [],
+  "somedayWords": [
+   "bir gun",
+   "birgun"
+  ],
+  "sectorPhrases": {
+   "this-week": [
+    "bu hafta",
+    "bu hafta bir ara"
+   ],
+   "next-week": [
+    "gelecek hafta bir ara"
+   ],
+   "this-month": [
+    "bu ay",
+    "bu ay bir ara"
+   ],
+   "next-month": [
+    "gelecek ay bir ara"
+   ],
+   "this-quarter": [
+    "bu ceyrek",
+    "bu ceyrekte"
+   ],
+   "next-quarter": [
+    "gelecek ceyrek",
+    "gelecek ceyrekte"
+   ]
+  },
+  "eveningWords": [
+   "bu aksam"
+  ],
+  "morningWords": [
+   "bu sabah"
+  ],
+  "afternoonWords": [
+   "bu ogleden sonra"
+  ],
+  "partWords": {
+   "morning": [
+    "sabah"
+   ],
+   "afternoon": [
+    "ogleden sonra"
+   ],
+   "evening": [
+    "aksam"
+   ]
+  },
+  "nextBefore": [
+   "gelecek",
+   "onumuzdeki",
+   "sonraki"
+  ],
+  "nextAfter": [],
+  "thisBefore": [
+   "bu"
+  ],
+  "inWords": [
+   "icinde"
+  ],
+  "oneWords": [
+   "bir"
+  ],
+  "units": {
+   "minute": [
+    "dakika",
+    "dk"
+   ],
+   "hour": [
+    "saat",
+    "sa"
+   ],
+   "day": [
+    "gun"
+   ],
+   "week": [
+    "hafta"
+   ],
+   "month": [
+    "ay"
+   ],
+   "year": [
+    "yıl",
+    "yil",
+    "sene"
+   ]
+  },
+  "ofWords": [],
+  "atWords": [
+   "saat"
+  ],
+  "hourWords": [],
+  "hourSuffixH": false,
+  "timeWords": {
+   "ogle": "12:00",
+   "oglen": "12:00",
+   "gece yarısı": "00:00",
+   "gece yarisi": "00:00"
+  },
+  "am": [],
+  "pm": [],
+  "halfWords": [],
+  "guardedAbbreviations": [],
+  "every": [
+   "her"
+  ],
+  "everyOne": {
+   "gunluk": "day",
+   "haftalık": "week",
+   "haftalik": "week",
+   "aylık": "month",
+   "aylik": "month",
+   "yıllık": "year",
+   "yillik": "year",
+   "hafta ici": "weekday"
+  },
+  "weekdayAll": [
+   "hafta ici",
+   "hafta ici",
+   "is gunu",
+   "is gunleri"
+  ],
+  "ordinals": {
+   "ilk": 1,
+   "birinci": 1,
+   "ikinci": 2,
+   "ucuncu": 3,
+   "dorduncu": 4,
+   "son": -1
+  },
+  "ordinalArticles": [],
+  "ordinalOf": [],
+  "ofMonthWords": [
+   "ayın",
+   "ayin",
+   "her ayın",
+   "her ayin"
+  ],
+  "ordinalsBeforeWeekday": {},
+  "andWords": [
+   "ve"
+  ],
+  "afterCompletion": [
+   "tamamlandıktan sonra",
+   "tamamlandiktan sonra",
+   "bitince"
+  ],
+  "untilWords": [
+   "kadar"
+  ],
+  "timesWords": {
+   "before": [],
+   "after": [
+    "kez",
+    "defa"
+   ]
+  },
+  "everyOther": [
+   "her iki"
+  ],
+  "everyOtherAround": {
+   "before": [],
+   "after": []
+  },
+  "weekOnWords": [],
+  "repeatWords": [
+   "ve tekrarla",
+   "tekrarla",
+   "tekrar et",
+   "ve sonra",
+   "sonra",
+   "ve"
+  ],
+  "startWords": [
+   "baslangıc",
+   "itibaren"
+  ],
+  "monthTextBefore": [],
+  "remindWords": [
+   "hatırlat",
+   "hatirlat",
+   "bana hatırlat",
+   "bana hatirlat"
+  ],
+  "beforeWords": [
+   "once"
+  ],
+  "afterWords": [
+   "sonra"
+  ],
+  "dueTimeWords": [
+   "bitis zamanında",
+   "bitis anında",
+   "bitis zamaninda",
+   "bitis aninda"
+  ]
+ },
+ "pl": {
+  "code": "pl",
+  "dayMonthOrder": "DM",
+  "dayWords": {
+   "dzis": 0,
+   "dzisiaj": 0,
+   "dzis wieczorem": 0,
+   "dzisiaj wieczorem": 0,
+   "jutro": 1,
+   "jutra": 1,
+   "pojutrze": 2
+  },
+  "weekdays": [
+   [
+    "poniedziałek",
+    "poniedziałku",
+    "pon.",
+    "pn."
+   ],
+   [
+    "wtorek",
+    "wtorku",
+    "wt."
+   ],
+   [
+    "sroda",
+    "srode",
+    "srody",
+    "sr."
+   ],
+   [
+    "czwartek",
+    "czwartku",
+    "czw."
+   ],
+   [
+    "piatek",
+    "piatku",
+    "pt."
+   ],
+   [
+    "sobota",
+    "sobote",
+    "soboty",
+    "sob."
+   ],
+   [
+    "niedziela",
+    "niedziele",
+    "niedzieli",
+    "niedz.",
+    "nd."
+   ]
+  ],
+  "months": [
+   {
+    "names": [
+     "styczen",
+     "stycznia"
+    ],
+    "abbr": [
+     "sty"
+    ]
+   },
+   {
+    "names": [
+     "luty",
+     "lutego"
+    ],
+    "abbr": [
+     "lut"
+    ]
+   },
+   {
+    "names": [
+     "marzec",
+     "marca"
+    ],
+    "abbr": [
+     "mar"
+    ]
+   },
+   {
+    "names": [
+     "kwiecien",
+     "kwietnia"
+    ],
+    "abbr": [
+     "kwi"
+    ]
+   },
+   {
+    "names": [
+     "maj",
+     "maja"
+    ],
+    "abbr": []
+   },
+   {
+    "names": [
+     "czerwiec",
+     "czerwca"
+    ],
+    "abbr": [
+     "cze"
+    ]
+   },
+   {
+    "names": [
+     "lipiec",
+     "lipca"
+    ],
+    "abbr": [
+     "lip"
+    ]
+   },
+   {
+    "names": [
+     "sierpien",
+     "sierpnia"
+    ],
+    "abbr": [
+     "sie"
+    ]
+   },
+   {
+    "names": [
+     "wrzesien",
+     "wrzesnia"
+    ],
+    "abbr": [
+     "wrz"
+    ]
+   },
+   {
+    "names": [
+     "pazdziernik",
+     "pazdziernika"
+    ],
+    "abbr": [
+     "paz"
+    ]
+   },
+   {
+    "names": [
+     "listopad",
+     "listopada"
+    ],
+    "abbr": [
+     "lis"
+    ]
+   },
+   {
+    "names": [
+     "grudzien",
+     "grudnia"
+    ],
+    "abbr": [
+     "gru"
+    ]
+   }
+  ],
+  "before": [
+   "w",
+   "we",
+   "dnia"
+  ],
+  "deadlineWords": [
+   "termin",
+   "deadline"
+  ],
+  "byWords": [
+   "do"
+  ],
+  "somedayWords": [
+   "kiedys"
+  ],
+  "sectorPhrases": {
+   "this-week": [
+    "w tym tygodniu",
+    "kiedys w tym tygodniu"
+   ],
+   "next-week": [
+    "kiedys w przyszłym tygodniu"
+   ],
+   "this-month": [
+    "w tym miesiacu",
+    "kiedys w tym miesiacu"
+   ],
+   "next-month": [
+    "kiedys w przyszłym miesiacu"
+   ],
+   "this-quarter": [
+    "w tym kwartale",
+    "kiedys w tym kwartale"
+   ],
+   "next-quarter": [
+    "w przyszłym kwartale",
+    "w nastepnym kwartale",
+    "kiedys w przyszłym kwartale"
+   ]
+  },
+  "eveningWords": [
+   "dzis wieczorem",
+   "dzisiaj wieczorem"
+  ],
+  "morningWords": [
+   "dzis rano",
+   "dzisiaj rano"
+  ],
+  "afternoonWords": [
+   "dzis po południu",
+   "dzisiaj po południu"
+  ],
+  "partWords": {
+   "morning": [
+    "rano"
+   ],
+   "afternoon": [
+    "po południu"
+   ],
+   "evening": [
+    "wieczorem"
+   ]
+  },
+  "nextBefore": [
+   "nastepny",
+   "nastepna",
+   "nastepna",
+   "nastepne",
+   "nastepnym",
+   "przyszły",
+   "przyszła",
+   "przyszła",
+   "przyszłe",
+   "przyszłym"
+  ],
+  "nextAfter": [],
+  "thisBefore": [
+   "ten",
+   "ta",
+   "te",
+   "to",
+   "tym",
+   "tej"
+  ],
+  "inWords": [
+   "za"
+  ],
+  "oneWords": [
+   "jeden",
+   "jedna",
+   "jedna",
+   "jedno"
+  ],
+  "units": {
+   "minute": [
+    "minuta",
+    "minute",
+    "minuty",
+    "minut",
+    "min"
+   ],
+   "hour": [
+    "godzina",
+    "godzine",
+    "godziny",
+    "godzin",
+    "godz"
+   ],
+   "day": [
+    "dzien",
+    "dni",
+    "dnia"
+   ],
+   "week": [
+    "tydzien",
+    "tygodnie",
+    "tygodni",
+    "tygodnia"
+   ],
+   "month": [
+    "miesiac",
+    "miesiace",
+    "miesiecy",
+    "miesiaca"
+   ],
+   "year": [
+    "rok",
+    "lata",
+    "lat",
+    "roku"
+   ]
+  },
+  "ofWords": [],
+  "atWords": [
+   "o"
+  ],
+  "hourWords": [],
+  "hourSuffixH": false,
+  "timeWords": {
+   "południe": "12:00",
+   "w południe": "12:00",
+   "połnoc": "00:00",
+   "o połnocy": "00:00"
+  },
+  "am": [],
+  "pm": [],
+  "halfWords": [],
+  "guardedAbbreviations": [],
+  "every": [
+   "co",
+   "kazdy",
+   "kazda",
+   "kazde",
+   "kazdego"
+  ],
+  "everyOne": {
+   "codziennie": "day",
+   "cotygodniowo": "week",
+   "comiesiecznie": "month",
+   "corocznie": "year"
+  },
+  "weekdayAll": [
+   "dzien roboczy",
+   "dni robocze",
+   "dzien powszedni",
+   "dni powszednie"
+  ],
+  "ordinals": {
+   "pierwszy": 1,
+   "pierwsza": 1,
+   "pierwsze": 1,
+   "pierwszego": 1,
+   "drugi": 2,
+   "druga": 2,
+   "drugie": 2,
+   "drugiego": 2,
+   "trzeci": 3,
+   "trzecia": 3,
+   "trzecie": 3,
+   "trzeciego": 3,
+   "czwarty": 4,
+   "czwarta": 4,
+   "czwarte": 4,
+   "czwartego": 4,
+   "ostatni": -1,
+   "ostatnia": -1,
+   "ostatnie": -1,
+   "ostatniego": -1
+  },
+  "ordinalArticles": [],
+  "ordinalOf": [
+   "w",
+   "we"
+  ],
+  "ofMonthWords": [
+   "miesiaca",
+   "kazdego miesiaca",
+   "w miesiacu"
+  ],
+  "ordinalsBeforeWeekday": {},
+  "andWords": [
+   "i"
+  ],
+  "afterCompletion": [
+   "po ukonczeniu",
+   "po zakonczeniu",
+   "po wykonaniu"
+  ],
+  "untilWords": [
+   "az do",
+   "do"
+  ],
+  "timesWords": {
+   "before": [],
+   "after": [
+    "razy",
+    "raz"
+   ]
+  },
+  "everyOther": [
+   "co drugi",
+   "co druga",
+   "co drugie",
+   "co dwa"
+  ],
+  "everyOtherAround": {
+   "before": [],
+   "after": []
+  },
+  "weekOnWords": [
+   "w",
+   "we"
+  ],
+  "repeatWords": [
+   "i powtarzaj",
+   "powtarzaj",
+   "i potem",
+   "potem",
+   "i"
+  ],
+  "startWords": [
+   "od",
+   "poczawszy od",
+   "zaczynajac od"
+  ],
+  "monthTextBefore": [
+   "od",
+   "z",
+   "dla"
+  ],
+  "remindWords": [
+   "przypomnij mi",
+   "przypomnij"
+  ],
+  "beforeWords": [
+   "wczesniej",
+   "przed"
+  ],
+  "afterWords": [
+   "pozniej",
+   "po"
+  ],
+  "dueTimeWords": [
+   "kiedy przyjdzie czas"
+  ]
+ },
+ "ru": {
+  "code": "ru",
+  "dayMonthOrder": "DM",
+  "dayWords": {
+   "сегодня": 0,
+   "сегодня вечером": 0,
+   "завтра": 1,
+   "послезавтра": 2
+  },
+  "weekdays": [
+   [
+    "понедельник",
+    "пн",
+    "пн.",
+    "понедельника",
+    "понедельнику",
+    "понедельникам"
+   ],
+   [
+    "вторник",
+    "вт",
+    "вт.",
+    "вторника",
+    "вторнику",
+    "вторникам"
+   ],
+   [
+    "среда",
+    "ср",
+    "ср.",
+    "среду",
+    "среды",
+    "среде",
+    "средам"
+   ],
+   [
+    "четверг",
+    "чт",
+    "чт.",
+    "четверга",
+    "четвергу",
+    "четвергам"
+   ],
+   [
+    "пятница",
+    "пт",
+    "пт.",
+    "пятницу",
+    "пятницы",
+    "пятнице",
+    "пятницам"
+   ],
+   [
+    "суббота",
+    "сб",
+    "сб.",
+    "субботу",
+    "субботы",
+    "субботе",
+    "субботам"
+   ],
+   [
+    "воскресенье",
+    "вс",
+    "вс.",
+    "воскресенья",
+    "воскресенью",
+    "воскресеньям"
+   ]
+  ],
+  "months": [
+   {
+    "names": [
+     "январь",
+     "января",
+     "январе"
+    ],
+    "abbr": [
+     "янв",
+     "янв."
+    ]
+   },
+   {
+    "names": [
+     "февраль",
+     "февраля",
+     "феврале"
+    ],
+    "abbr": [
+     "фев",
+     "фев."
+    ]
+   },
+   {
+    "names": [
+     "март",
+     "марта",
+     "марте"
+    ],
+    "abbr": [
+     "мар",
+     "мар."
+    ]
+   },
+   {
+    "names": [
+     "апрель",
+     "апреля",
+     "апреле"
+    ],
+    "abbr": [
+     "апр",
+     "апр."
+    ]
+   },
+   {
+    "names": [
+     "маи",
+     "мая",
+     "мае"
+    ],
+    "abbr": []
+   },
+   {
+    "names": [
+     "июнь",
+     "июня",
+     "июне"
+    ],
+    "abbr": [
+     "июн",
+     "июн."
+    ]
+   },
+   {
+    "names": [
+     "июль",
+     "июля",
+     "июле"
+    ],
+    "abbr": [
+     "июл",
+     "июл."
+    ]
+   },
+   {
+    "names": [
+     "август",
+     "августа",
+     "августе"
+    ],
+    "abbr": [
+     "авг",
+     "авг."
+    ]
+   },
+   {
+    "names": [
+     "сентябрь",
+     "сентября",
+     "сентябре"
+    ],
+    "abbr": [
+     "сен",
+     "сен.",
+     "сент",
+     "сент."
+    ]
+   },
+   {
+    "names": [
+     "октябрь",
+     "октября",
+     "октябре"
+    ],
+    "abbr": [
+     "окт",
+     "окт."
+    ]
+   },
+   {
+    "names": [
+     "ноябрь",
+     "ноября",
+     "ноябре"
+    ],
+    "abbr": [
+     "ноя",
+     "ноя."
+    ]
+   },
+   {
+    "names": [
+     "декабрь",
+     "декабря",
+     "декабре"
+    ],
+    "abbr": [
+     "дек",
+     "дек."
+    ]
+   }
+  ],
+  "before": [
+   "в",
+   "во",
+   "на",
+   "до",
+   "к"
+  ],
+  "deadlineWords": [
+   "краинии срок",
+   "срок",
+   "дедлаин"
+  ],
+  "byWords": [
+   "до",
+   "к"
+  ],
+  "somedayWords": [
+   "когда-нибудь",
+   "когда нибудь",
+   "когда-либо"
+  ],
+  "sectorPhrases": {
+   "this-week": [
+    "на этои неделе",
+    "как-нибудь на этои неделе"
+   ],
+   "next-week": [
+    "как-нибудь на следующеи неделе"
+   ],
+   "this-month": [
+    "в этом месяце",
+    "как-нибудь в этом месяце"
+   ],
+   "next-month": [
+    "как-нибудь в следующем месяце"
+   ],
+   "this-quarter": [
+    "в этом квартале",
+    "как-нибудь в этом квартале"
+   ],
+   "next-quarter": [
+    "в следующем квартале",
+    "как-нибудь в следующем квартале"
+   ]
+  },
+  "eveningWords": [
+   "сегодня вечером"
+  ],
+  "morningWords": [
+   "сегодня утром"
+  ],
+  "afternoonWords": [
+   "сегодня днем",
+   "сегодня после обеда"
+  ],
+  "partWords": {
+   "morning": [
+    "утром"
+   ],
+   "afternoon": [
+    "днем",
+    "после обеда"
+   ],
+   "evening": [
+    "вечером"
+   ]
+  },
+  "nextBefore": [
+   "следующии",
+   "следующая",
+   "следующую",
+   "следующее",
+   "следующеи",
+   "следующем",
+   "следующего"
+  ],
+  "nextAfter": [],
+  "thisBefore": [
+   "этот",
+   "эта",
+   "эту",
+   "это",
+   "этои",
+   "этом",
+   "этого"
+  ],
+  "inWords": [
+   "через"
+  ],
+  "oneWords": [
+   "один",
+   "одна",
+   "одну",
+   "одно"
+  ],
+  "units": {
+   "minute": [
+    "минута",
+    "минуту",
+    "минуты",
+    "минут",
+    "минуте",
+    "мин",
+    "мин."
+   ],
+   "hour": [
+    "час",
+    "часа",
+    "часов",
+    "часу",
+    "ч",
+    "ч."
+   ],
+   "day": [
+    "день",
+    "дня",
+    "дни",
+    "днеи",
+    "дню"
+   ],
+   "week": [
+    "неделя",
+    "неделю",
+    "недели",
+    "недель",
+    "неделе"
+   ],
+   "month": [
+    "месяц",
+    "месяца",
+    "месяцы",
+    "месяцев",
+    "месяцу",
+    "месяце"
+   ],
+   "year": [
+    "год",
+    "года",
+    "годы",
+    "лет",
+    "году"
+   ]
+  },
+  "ofWords": [],
+  "atWords": [
+   "в",
+   "во"
+  ],
+  "hourWords": [
+   "час",
+   "часа",
+   "часов"
+  ],
+  "hourSuffixH": false,
+  "timeWords": {
+   "полдень": "12:00",
+   "полночь": "00:00"
+  },
+  "am": [
+   "утра"
+  ],
+  "pm": [
+   "дня",
+   "вечера"
+  ],
+  "halfWords": [],
+  "guardedAbbreviations": [],
+  "every": [
+   "каждыи",
+   "каждая",
+   "каждую",
+   "каждое",
+   "каждые",
+   "каждого",
+   "по",
+   "раз в"
+  ],
+  "everyOne": {
+   "ежедневно": "day",
+   "еженедельно": "week",
+   "ежемесячно": "month",
+   "ежегодно": "year",
+   "по будням": "weekday",
+   "в будни": "weekday"
+  },
+  "weekdayAll": [
+   "буднии день",
+   "будние дни",
+   "рабочии день",
+   "рабочие дни",
+   "будни"
+  ],
+  "ordinals": {
+   "первыи": 1,
+   "первую": 1,
+   "первое": 1,
+   "первого": 1,
+   "первои": 1,
+   "первом": 1,
+   "второи": 2,
+   "вторую": 2,
+   "второе": 2,
+   "второго": 2,
+   "втором": 2,
+   "третии": 3,
+   "третью": 3,
+   "третье": 3,
+   "третьего": 3,
+   "третьеи": 3,
+   "третьем": 3,
+   "четвертыи": 4,
+   "четвертую": 4,
+   "четвертое": 4,
+   "четвертого": 4,
+   "четвертои": 4,
+   "четвертом": 4,
+   "последнии": -1,
+   "последнюю": -1,
+   "последнее": -1,
+   "последнего": -1,
+   "последнеи": -1,
+   "последнем": -1
+  },
+  "ordinalArticles": [],
+  "ordinalOf": [
+   "в"
+  ],
+  "ofMonthWords": [
+   "месяца",
+   "каждого месяца",
+   "в месяце"
+  ],
+  "ordinalsBeforeWeekday": {},
+  "andWords": [
+   "и"
+  ],
+  "afterCompletion": [
+   "после выполнения",
+   "после завершения"
+  ],
+  "untilWords": [
+   "до"
+  ],
+  "timesWords": {
+   "before": [],
+   "after": [
+    "раз",
+    "раза"
+   ]
+  },
+  "everyOther": [
+   "каждыи второи",
+   "каждую вторую",
+   "каждое второе",
+   "каждые две",
+   "через один"
+  ],
+  "everyOtherAround": {
+   "before": [],
+   "after": []
+  },
+  "weekOnWords": [
+   "по",
+   "в"
+  ],
+  "repeatWords": [
+   "и повторять",
+   "повторять",
+   "повтор",
+   "и затем",
+   "затем",
+   "и"
+  ],
+  "startWords": [
+   "начиная с",
+   "начать с",
+   "с"
+  ],
+  "monthTextBefore": [
+   "с",
+   "из",
+   "для",
+   "про"
+  ],
+  "remindWords": [
+   "напомнить мне",
+   "напомни мне",
+   "напомнить",
+   "напомни"
+  ],
+  "beforeWords": [
+   "заранее"
+  ],
+  "afterWords": [],
+  "dueTimeWords": [
+   "в срок"
+  ]
+ },
+ "lv": {
+  "code": "lv",
+  "dayMonthOrder": "DM",
+  "dayWords": {
+   "sodien": 0,
+   "sovakar": 0,
+   "rit": 1,
+   "parit": 2,
+   "aizparit": 3
+  },
+  "weekdays": [
+   [
+    "pirmdiena",
+    "pirmdien",
+    "pirmdiena",
+    "pirmdienas",
+    "pirmdienai",
+    "pirmdienu",
+    "pirmd."
+   ],
+   [
+    "otrdiena",
+    "otrdien",
+    "otrdiena",
+    "otrdienas",
+    "otrdienai",
+    "otrdienu",
+    "otrd."
+   ],
+   [
+    "tresdiena",
+    "tresdien",
+    "tresdiena",
+    "tresdienas",
+    "tresdienai",
+    "tresdienu",
+    "tresd."
+   ],
+   [
+    "ceturtdiena",
+    "ceturtdien",
+    "ceturtdiena",
+    "ceturtdienas",
+    "ceturtdienai",
+    "ceturtdienu",
+    "ceturtd."
+   ],
+   [
+    "piektdiena",
+    "piektdien",
+    "piektdiena",
+    "piektdienas",
+    "piektdienai",
+    "piektdienu",
+    "piektd."
+   ],
+   [
+    "sestdiena",
+    "sestdien",
+    "sestdiena",
+    "sestdienas",
+    "sestdienai",
+    "sestdienu",
+    "sestd."
+   ],
+   [
+    "svetdiena",
+    "svetdien",
+    "svetdiena",
+    "svetdienas",
+    "svetdienai",
+    "svetdienu",
+    "svetd."
+   ]
+  ],
+  "months": [
+   {
+    "names": [
+     "janvaris",
+     "janvari",
+     "janvara"
+    ],
+    "abbr": [
+     "janv"
+    ]
+   },
+   {
+    "names": [
+     "februaris",
+     "februari",
+     "februara"
+    ],
+    "abbr": [
+     "febr"
+    ]
+   },
+   {
+    "names": [
+     "marts",
+     "marta",
+     "marta"
+    ],
+    "abbr": [
+     "mar"
+    ]
+   },
+   {
+    "names": [
+     "aprilis",
+     "aprili",
+     "aprila"
+    ],
+    "abbr": [
+     "apr"
+    ]
+   },
+   {
+    "names": [
+     "maijs",
+     "maija",
+     "maija"
+    ],
+    "abbr": []
+   },
+   {
+    "names": [
+     "junijs",
+     "junija",
+     "junija"
+    ],
+    "abbr": [
+     "jun"
+    ]
+   },
+   {
+    "names": [
+     "julijs",
+     "julija",
+     "julija"
+    ],
+    "abbr": [
+     "jul"
+    ]
+   },
+   {
+    "names": [
+     "augusts",
+     "augusta",
+     "augusta"
+    ],
+    "abbr": [
+     "aug"
+    ]
+   },
+   {
+    "names": [
+     "septembris",
+     "septembri",
+     "septembra"
+    ],
+    "abbr": [
+     "sept"
+    ]
+   },
+   {
+    "names": [
+     "oktobris",
+     "oktobri",
+     "oktobra"
+    ],
+    "abbr": [
+     "okt"
+    ]
+   },
+   {
+    "names": [
+     "novembris",
+     "novembri",
+     "novembra"
+    ],
+    "abbr": [
+     "nov"
+    ]
+   },
+   {
+    "names": [
+     "decembris",
+     "decembri",
+     "decembra"
+    ],
+    "abbr": [
+     "dec"
+    ]
+   }
+  ],
+  "before": [
+   "lidz"
+  ],
+  "deadlineWords": [
+   "termins"
+  ],
+  "byWords": [
+   "lidz"
+  ],
+  "somedayWords": [
+   "kadreiz",
+   "kaut kad"
+  ],
+  "sectorPhrases": {
+   "this-week": [
+    "sonedel",
+    "saja nedela"
+   ],
+   "next-week": [
+    "kadreiz nakamaja nedela"
+   ],
+   "this-month": [
+    "somenes",
+    "saja menesi"
+   ],
+   "next-month": [
+    "kadreiz nakamaja menesi"
+   ],
+   "this-quarter": [
+    "saja ceturksni"
+   ],
+   "next-quarter": [
+    "nakamaja ceturksni"
+   ]
+  },
+  "eveningWords": [
+   "sovakar"
+  ],
+  "morningWords": [
+   "sorit"
+  ],
+  "afternoonWords": [
+   "sodien pecpusdiena"
+  ],
+  "partWords": {
+   "morning": [
+    "no rita"
+   ],
+   "afternoon": [
+    "pecpusdiena"
+   ],
+   "evening": [
+    "vakara"
+   ]
+  },
+  "nextBefore": [
+   "nakamaja",
+   "nakamo",
+   "nakama",
+   "nakamais"
+  ],
+  "nextAfter": [],
+  "thisBefore": [
+   "saja",
+   "so",
+   "si",
+   "sis"
+  ],
+  "inWords": [
+   "pec"
+  ],
+  "oneWords": [
+   "vienas",
+   "viena",
+   "vienu"
+  ],
+  "units": {
+   "minute": [
+    "minute",
+    "minuti",
+    "minutes",
+    "minutem",
+    "min"
+   ],
+   "hour": [
+    "stunda",
+    "stundu",
+    "stundas",
+    "stundam"
+   ],
+   "day": [
+    "diena",
+    "dienu",
+    "dienas",
+    "dienam"
+   ],
+   "week": [
+    "nedela",
+    "nedelu",
+    "nedelas",
+    "nedelam",
+    "nedela"
+   ],
+   "month": [
+    "menesis",
+    "menesi",
+    "menesa",
+    "menesus",
+    "menesiem",
+    "menesi"
+   ],
+   "year": [
+    "gads",
+    "gadu",
+    "gada",
+    "gadus",
+    "gadiem",
+    "gada"
+   ]
+  },
+  "ofWords": [],
+  "atWords": [
+   "plkst.",
+   "plkst",
+   "pulksten"
+  ],
+  "hourWords": [],
+  "hourSuffixH": false,
+  "timeWords": {
+   "pusdienlaika": "12:00",
+   "pusnakti": "00:00"
+  },
+  "am": [],
+  "pm": [],
+  "halfWords": [],
+  "guardedAbbreviations": [],
+  "every": [
+   "katru",
+   "katra",
+   "ik pec",
+   "ik"
+  ],
+  "everyOne": {
+   "ikdiena": "day",
+   "iknedelu": "week",
+   "ikmenesi": "month",
+   "ikgadeji": "year"
+  },
+  "weekdayAll": [
+   "darbdienu",
+   "darbdiena",
+   "darba dienu",
+   "darba diena"
+  ],
+  "ordinals": {
+   "pirmais": 1,
+   "pirma": 1,
+   "pirmo": 1,
+   "pirmaja": 1,
+   "otrais": 2,
+   "otra": 2,
+   "otro": 2,
+   "otraja": 2,
+   "tresais": 3,
+   "tresa": 3,
+   "treso": 3,
+   "tresaja": 3,
+   "ceturtais": 4,
+   "ceturta": 4,
+   "ceturto": 4,
+   "ceturtaja": 4,
+   "pedejais": -1,
+   "pedeja": -1,
+   "pedejo": -1
+  },
+  "ordinalArticles": [],
+  "ordinalOf": [],
+  "ofMonthWords": [
+   "menesi",
+   "katru menesi"
+  ],
+  "ordinalsBeforeWeekday": {},
+  "andWords": [
+   "un"
+  ],
+  "afterCompletion": [
+   "pec pabeigsanas",
+   "pec izpildes"
+  ],
+  "untilWords": [
+   "lidz"
+  ],
+  "timesWords": {
+   "before": [],
+   "after": [
+    "reizes",
+    "reizi"
+   ]
+  },
+  "everyOther": [
+   "katru otro",
+   "katra otraja",
+   "ik pec 2",
+   "ik pec divam",
+   "ik pec diviem"
+  ],
+  "everyOtherAround": {
+   "before": [],
+   "after": []
+  },
+  "weekOnWords": [],
+  "dottedIntervalCounts": true,
+  "bareWeekdaysAfterWeeks": true,
+  "repeatWords": [
+   "un atkartot",
+   "atkartot",
+   "un tad",
+   "un"
+  ],
+  "startWords": [
+   "sakot no",
+   "sakot ar",
+   "no"
+  ],
+  "monthTextBefore": [
+   "no",
+   "kops",
+   "par"
+  ],
+  "remindWords": [
+   "atgadini man",
+   "atgadini",
+   "atgadinat"
+  ],
+  "beforeWords": [
+   "pirms",
+   "ieprieks"
+  ],
+  "afterWords": [
+   "pec",
+   "velak"
+  ],
+  "dueTimeWords": []
+ }
+}
