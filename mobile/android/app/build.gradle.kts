@@ -95,7 +95,7 @@ dependencies {
     implementation("androidx.appcompat:appcompat:1.8.0")
     implementation("androidx.webkit:webkit:1.18.0")
     implementation("androidx.work:work-runtime-ktx:2.12.0")
-    implementation("androidx.biometric:biometric:1.1.0")
+    implementation("androidx.biometric:biometric:1.4.0")
     testImplementation("junit:junit:4.13.2")
     // org.json on the JVM for unit tests (Android provides it on devices).
     testImplementation("org.json:json:20260814")
