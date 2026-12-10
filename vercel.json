@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "cd web && npm ci",
-  "buildCommand": "cd web && VITE_KHEYAL_PREVIEW=1 npm run build && node -e \"const fs=require('fs'),zlib=require('zlib'),p=require('path'),d='../internal/web/dist/assets';for(const n of fs.readdirSync(d)){if(!n.endsWith('.gz'))continue;const f=p.join(d,n);fs.writeFileSync(f.slice(0,-3),zlib.gunzipSync(fs.readFileSync(f)));fs.unlinkSync(f)}\"",
+  "buildCommand": "node scripts/vercel-build.mjs",
   "outputDirectory": "internal/web/dist",
   "rewrites": [
     {
