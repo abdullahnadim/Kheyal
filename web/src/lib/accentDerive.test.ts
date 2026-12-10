@@ -2,6 +2,8 @@
 // pinned vectors, the stylesheet values it reads, the red guard's constant and the
 // hex field's normalisation. The sweep over many inputs, measured through the real
 // resolver, is in ui/tokens/contrast.test.ts.
+import { writeFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import css from '../index.css?raw'
 import { parseAccents, parseConstants, parseThemes } from '../ui/tokens/css'
@@ -11,6 +13,16 @@ import vectors from './accent.vectors.json'
 import { ACCENT_SWATCHES } from '../ui/tokens/accentSwatches'
 
 describe('deriveAccent vectors', () => {
+  if (process.env.UPDATE_ACCENT_VECTORS === '1') {
+    const next = {
+      ...vectors,
+      vectors: vectors.vectors.map((v) => {
+        const d = deriveAccent(v.input)
+        return { input: v.input, note: v.note, light: d.light, dark: d.dark, on: d.on, button: d.button ?? null, adjusted: d.adjusted }
+      }),
+    }
+    writeFileSync(join(__dirname, 'accent.vectors.json'), JSON.stringify(next, null, 2) + '\n')
+  }
   for (const v of vectors.vectors) {
     it(`${v.input} (${v.note})`, () => {
       const d = deriveAccent(v.input)
@@ -72,8 +84,8 @@ describe('the stylesheet values the derivation uses', () => {
       sidebar: 'var(--ot-canvas)',
     })
     expect(themes.darkAttr).toMatchObject({
-      accent: 'var(--ot-ad-accent, var(--ot-al-accent, oklch(0.5081 0.1049 165.61)))',
-      'accent-text': 'var(--ot-ad-accent-text, oklch(0.7729 0.1535 163.22))',
+      accent: 'var(--ot-ad-accent, var(--ot-al-accent, oklch(0.502 0.042 166.7)))',
+      'accent-text': 'var(--ot-ad-accent-text, oklch(0.755 0.046 166.7))',
       'accent-soft': 'color-mix(in oklab, var(--ot-accent-text) var(--ot-mix-accent-soft-dark), var(--ot-surface))',
       'accent-soft-text': 'color-mix(in oklch, var(--ot-accent-text) var(--ot-mix-accent-soft-text-dark), oklch(1 0 0))',
       focus: 'var(--ot-accent-text)',

@@ -125,8 +125,8 @@ export function setSidebarCounts(value: SidebarCounts): Promise<void> {
   return mutate('user_prefs', USER_PREFS_ID, { sidebar_counts: value === 'all' ? 'all' : '' })
 }
 
-/** The destinations that are always primary, in the default order (app-shell "Sidebar structure", fewer-destinations D7). */
-export const FIXED_DESTINATIONS = ['inbox', 'today', 'upcoming', 'anytime', 'calendar', 'views'] as const
+/** The destinations that are always primary, in the default order (Kheyal Main navigation). */
+export const FIXED_DESTINATIONS = ['home', 'inbox', 'today', 'upcoming', 'calendar'] as const
 export type DestinationId = (typeof FIXED_DESTINATIONS)[number] | Promotable
 
 const splitIds = (s: string | null | undefined) => (s ?? '').split(',').map((x) => x.trim()).filter(Boolean)

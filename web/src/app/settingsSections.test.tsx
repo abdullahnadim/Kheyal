@@ -36,7 +36,7 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-const TEN = ['account', 'workspaces', 'appearance', 'general', 'language', 'notifications', 'capture', 'about', 'integrations', 'data', 'people', 'server'] as const
+const TEN = ['account', 'workspaces', 'appearance', 'general', 'language', 'notifications', 'capture', 'about', 'data', 'integrations', 'people', 'server'] as const
 
 describe('routes', () => {
   it('parses and builds /settings/<section> for the twelve sections', () => {
@@ -98,7 +98,7 @@ describe('section table', () => {
     expect(shape(owner)).toEqual([
       ['You', ['account', 'workspaces', 'appearance']],
       ['App', ['general', 'language', 'notifications', 'capture', 'about']],
-      ['Data', ['integrations', 'data']],
+      ['Data', ['data', 'integrations']],
       ['Server', ['people', 'server']],
     ])
     expect(shape(admin).at(-1)).toEqual(['Server', ['people']])

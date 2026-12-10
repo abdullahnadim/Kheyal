@@ -4,7 +4,7 @@
 // in step. Emerald is the default. There is deliberately no red accent, so the
 // accent is never confused with priority 1 or danger.
 export const ACCENTS = [
-  { id: 'emerald', label: 'Emerald', bar: '#047857' },
+  { id: 'emerald', label: 'Emerald', bar: '#4d6c5f' },
   { id: 'blue', label: 'Blue', bar: '#1d4ed8' },
   { id: 'indigo', label: 'Indigo', bar: '#4338ca' },
   { id: 'violet', label: 'Violet', bar: '#6d28d9' },
@@ -19,13 +19,13 @@ export type AccentId = (typeof ACCENTS)[number]['id']
 export const DEFAULT_ACCENT: AccentId = 'emerald'
 
 /** The bar colour in dark mode: the dark canvas, whatever the accent. */
-export const DARK_BAR = '#0d0e10'
+export const DARK_BAR = '#191e1c'
 
 /**
  * The colour a native shell's bars take in light mode: the light canvas (oklch
- * 0.9542 0.0034 247.86), which the page draws under the status bar (GitHub issue 2259).
+ * 0.9665 0.0067 97.35), which the page draws under the status bar (GitHub issue 2259).
  */
-export const LIGHT_BAR = '#eef0f2'
+export const LIGHT_BAR = '#f5f4ef'
 
 /**
  * The custom accent (OpenSpec change accent-colour, design D1): the user's own

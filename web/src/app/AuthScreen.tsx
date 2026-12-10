@@ -341,7 +341,7 @@ export function DemoPanel({ hours, busy, error, onTry }: { hours?: { idle: numbe
   const max = hours?.max ?? 24
   return (
     <div className="mb-4 rounded-control bg-info-soft p-3 text-body text-on-info-soft" data-testid="demo-panel">
-      <p className="font-medium">{t('This is a public demo of OpenTodo.')}</p>
+      <p className="font-medium">{t('This is a public demo of Kheyal.')}</p>
       <p className="mt-1 text-meta">
         {t('You get a private sandbox with sample data that only you can see. It is deleted after {idle} hours of inactivity, after {max} hours at most, and every night. No sign-up; don\'t store anything personal.', { idle, max })}
       </p>
@@ -377,7 +377,7 @@ export function AuthCard({ version, children }: { version: string; children: Rea
           <InstanceMark size={32} />
           <div>
             <h1 className="text-h3 font-semibold"><InstanceWordmark /></h1>
-            <p className="text-meta text-muted">{t('Your tasks, your server.')}</p>
+            <p className="text-meta text-muted">{t('Your space to think, plan and do.')}</p>
           </div>
         </div>
         {children}

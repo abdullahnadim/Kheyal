@@ -77,7 +77,7 @@ describe('featureOn', () => {
 
   it('classifies every route: gated by one feature, or always on', () => {
     // A new route must be added to ROUTE_FEATURES or to this list on purpose.
-    const alwaysOn = ['inbox', 'today', 'upcoming', 'someday', 'anytime', 'completed', 'assigned', 'project', 'task', 'label', 'labels',
+    const alwaysOn = ['home', 'inbox', 'today', 'upcoming', 'someday', 'anytime', 'completed', 'assigned', 'project', 'task', 'label', 'labels',
       'projects', 'filter', 'views', 'view', 'settings', 'theme-editor', 'import', 'triage', 'trash', 'feed', 'workspace-activity', 'ask', 'display',
       'waiting', 'invite', 'project-invite', 'workspace-invite', 'reset', 'confirm-email', 'forgot', 'verify', 'public', 'share', 'help']
     expect([...Object.keys(ROUTE_FEATURES), ...alwaysOn].sort()).toEqual(Object.keys(ROUTE_SCREENS).sort())

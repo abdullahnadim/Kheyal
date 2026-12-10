@@ -63,6 +63,26 @@ const ProjectInviteScreen = lazy(() => import('./ProjectInviteScreen').then((m) 
 const WorkspaceInviteScreen = lazy(() => import('./WorkspaceInviteScreen').then((m) => ({ default: m.WorkspaceInviteScreen })))
 const DisplayScreen = lazy(() => import('./display/DisplayScreen').then((m) => ({ default: m.DisplayScreen })))
 
+/** Static preview builds (e.g. Vercel live demo) run offline-first without a Go API server. */
+const STATIC_PREVIEW_USER: User = {
+  id: 'kheyal-preview',
+  email: 'guest@kheyal.app',
+  name: 'Guest',
+  role: 'owner',
+  createdAt: Date.now(),
+}
+
+function isStaticPreview(): boolean {
+  return import.meta.env.VITE_KHEYAL_PREVIEW === '1'
+}
+
+async function enterStaticPreview(setPhase: (p: Phase) => void): Promise<void> {
+  await prepareAccount(STATIC_PREVIEW_USER.id)
+  localStorage.setItem('opentodo.user', JSON.stringify(STATIC_PREVIEW_USER))
+  if (window.location.pathname === '/') navigate({ view: 'home' }, { replace: true })
+  setPhase({ kind: 'ready', user: STATIC_PREVIEW_USER })
+}
+
 /**
  * How long the first status read may keep a device that holds an account on the
  * cold-start skeleton before the app opens its local copy (#2296). A healthy
@@ -156,6 +176,7 @@ export function App() {
 
   const reads = useRef<{ latest: number; wait?: ReturnType<typeof setTimeout> }>({ latest: 0 }) // numbered status reads (openAfterWait)
   const refresh = useCallback(async (start = false) => {
+    if (isStaticPreview()) return enterStaticPreview(setPhase)
     const read = ++reads.current.latest
     const current = () => reads.current.latest === read
     let answered = false
@@ -237,7 +258,7 @@ export function App() {
   // Sync runs while signed in, except on the screens that work without it. The
   // effect depends on that one boolean, so moving between lists does not start
   // a new exchange (client-sync-robustness).
-  const syncWanted = phase.kind === 'ready' && phase.confirmed !== false && route.view !== 'invite' && route.view !== 'reset' && route.view !== 'verify' && route.view !== 'public'
+  const syncWanted = !isStaticPreview() && phase.kind === 'ready' && phase.confirmed !== false && route.view !== 'invite' && route.view !== 'reset' && route.view !== 'verify' && route.view !== 'public'
   useEffect(() => {
     if (syncWanted) startSync()
     else stopSync()
@@ -355,21 +376,13 @@ export function App() {
         />)
       )
     }
-    if (phase.kind === 'offline-unknown') {
-      return (
-        <Centered>
-          <p className="font-medium">{t('OpenTodo can\'t reach the server.')}</p>
-          <p className="text-body text-muted">{t('Sign in once while online; after that the app works offline.')}</p>
-          <Button variant="primary" className="mt-4" onClick={() => void refresh()}>{t('Retry')}</Button>
-        </Centered>
-      )
-    }
+    if (phase.kind === 'offline-unknown') return <OfflineNotice onRetry={() => void refresh()} />
     if (phase.kind === 'anonymous' && phase.status.demo && demoExpired) {
       return <DemoExpiredScreen onStarted={() => { setDemoExpired(false); void refresh() }} />
     }
     if (phase.kind === 'anonymous') {
       // On /share the payload waits in memory; after sign-in the route is still /share.
-      const notice = route.view === 'share' ? t('Sign in to add the shared page to OpenTodo. It is kept on this screen until then.') : signInNotice
+      const notice = route.view === 'share' ? t('Sign in to add the shared page to Kheyal. It is kept on this screen until then.') : signInNotice
       return authScreen(<AuthScreen status={phase.status} notice={notice} onAuthenticated={() => void refresh()} />)
     }
     // The server lost the key record of an encrypted account (encryption-state-integrity).
@@ -392,7 +405,7 @@ export function App() {
       <>
         {enc.updateRequired && (
           <div role="alert" className="border-b border-warning bg-warning-soft px-4 py-2 text-body text-on-warning-soft">
-            {t('A newer version of OpenTodo is required to read your data.')}{' '}<button className="underline" onClick={() => window.location.reload()}>{t('Reload to update')}</button>
+            {t('A newer version of Kheyal is required to read your data.')}{' '}<button className="underline" onClick={() => window.location.reload()}>{t('Reload to update')}</button>
           </div>
         )}
         {demo ? (
@@ -425,6 +438,16 @@ export function DemoExpiredScreen({ onStarted }: { onStarted: () => void }) {
         <Button variant="primary" className="mt-4" disabled={busy} onClick={() => void start()}>{busy ? t('Please wait…') : t('Start a new sandbox')}</Button>
         {error && <ErrorText size="body" className="mt-3">{error}</ErrorText>}
       </div>
+    </Centered>
+  )
+}
+
+function OfflineNotice({ onRetry }: { onRetry: () => void }) {
+  return (
+    <Centered>
+      <p className="font-medium">{t('Kheyal can\'t reach the server.')}</p>
+      <p className="text-body text-muted">{t('Sign in once while online; after that the app works offline.')}</p>
+      <Button variant="primary" className="mt-4" onClick={onRetry}>{t('Retry')}</Button>
     </Centered>
   )
 }

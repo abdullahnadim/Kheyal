@@ -15,8 +15,8 @@ import type { User } from '../lib/types'
 import { setWelcomeSeen, welcomeSeen } from '../lib/userPrefs'
 import { act } from './actionError'
 
-export const ISSUES_URL = 'https://github.com/OpenTodoApp/OpenTodo/issues'
-export const REPO_URL = 'https://github.com/OpenTodoApp/OpenTodo'
+export const ISSUES_URL = 'https://github.com/abdullahnadim/Kheyal/issues'
+export const REPO_URL = 'https://github.com/abdullahnadim/Kheyal'
 export const COFFEE_URL = 'https://buymeacoffee.com/pixari'
 export const SPONSORS_URL = 'https://github.com/sponsors/pixari'
 /** The OpenTodo Discord server (OpenSpec change discord-community): a plain link, nothing is loaded from Discord. */
@@ -65,21 +65,21 @@ function LinkRow({ href, icon, title, detail }: { href: string; icon: IconName; 
 /** The note itself: shown once by WelcomeDialog, and again on demand from Settings → About. */
 export function WelcomeNote({ onClose }: { onClose: () => void }) {
   return (
-    <Dialog title={t('Thanks for installing OpenTodo')} onClose={onClose} size="md" testId="welcome">
+    <Dialog title={t('Welcome to Kheyal')} onClose={onClose} size="md" testId="welcome">
       <div className="space-y-4 p-4">
         <p className="text-body">
-          {t('OpenTodo is free and open source, made by one person in the open. It is yours now: your server, your data, no subscription.')}
+          {t('Kheyal (খেয়াল) is your calm, local-first productivity space, built on open-source OpenTodo under AGPL-3.0.')}
         </p>
         <div className="-mx-1 space-y-0.5">
-          <LinkRow href={ISSUES_URL} icon="message-circle" title={t('Share feedback or report a problem')} detail={t('Open an issue on GitHub. Every report is read.')} />
-          <LinkRow href={DISCORD_URL} icon="messages-square" title={t('Join the community on Discord')} detail={t('Ask questions and see what other people build.')} />
-          <LinkRow href={REPO_URL} icon="star" title={t('Star OpenTodo on GitHub')} detail={t('A star helps other people find it.')} />
+          <LinkRow href={ISSUES_URL} icon="message-circle" title={t('Share feedback or report a problem')} detail={t('Open an issue on GitHub.')} />
+          <LinkRow href={DISCORD_URL} icon="messages-square" title={t('Join the community on Discord')} detail={t('Ask questions and see what other people build with OpenTodo.')} />
+          <LinkRow href={REPO_URL} icon="star" title={t('View Kheyal source on GitHub')} detail={t('Derived from OpenTodo under AGPL-3.0.')} />
         </div>
         <CoffeeButton />
         <SponsorLink />
         <p className="text-meta text-muted">{t('This message will not appear again. You can open it from Settings → About.')}</p>
         <div className="flex justify-end">
-          <Button variant="primary" onClick={onClose} data-welcome-close data-autofocus>{t('Start using OpenTodo')}</Button>
+          <Button variant="primary" onClick={onClose} data-welcome-close data-autofocus>{t('Start using Kheyal')}</Button>
         </div>
       </div>
     </Dialog>

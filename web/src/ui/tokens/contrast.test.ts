@@ -213,7 +213,7 @@ describe('theme documents', () => {
     const broken = deriveTheme({ ...dark, tokens: { ...dark.tokens, faint: '#5f636b' } })
     const gate = themeFailures('opentodo-dark', broken).filter((f) => f.includes('faint on canvas'))
     expect(gate).toHaveLength(1)
-    expect(gate[0]).toMatch(/^opentodo-dark: faint on canvas \(text\) [34]\.\d\d:1, needs 4\.5:1$/)
+    expect(gate[0]).toMatch(/^opentodo-dark: faint on canvas \(text\) [234]\.\d\d:1, needs 4\.5:1$/)
     expect(checkTheme(broken).map(describeFailure)).toContain(gate[0])
   })
 

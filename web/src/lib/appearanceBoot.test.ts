@@ -48,7 +48,7 @@ describe('appearance.js', () => {
     boot()
     expect(root().hasAttribute('data-accent')).toBe(false)
     expect(prop('--ot-al-accent')).toBe('')
-    expect(metas()).toEqual([['#047857', '']])
+    expect(metas()).toEqual([['#4d6c5f', '']])
   })
 
   it('survives bad JSON', () => {
@@ -146,7 +146,7 @@ describe('appearance.js with a cached theme', () => {
     // happy-dom reports a light scheme.
     expect(style()).toBe(themeCss(light))
     expect(root().getAttribute('data-theme')).toBe('light')
-    expect(metas()).toEqual([['#268bd2', '(prefers-color-scheme: light)'], ['#0d0e10', '(prefers-color-scheme: dark)']])
+    expect(metas()).toEqual([['#268bd2', '(prefers-color-scheme: light)'], ['#191e1c', '(prefers-color-scheme: dark)']])
   })
 
   it('shows the default for a malformed cache, never a partial theme', () => {
@@ -156,7 +156,7 @@ describe('appearance.js with a cached theme', () => {
     boot()
     expect(style()).toBeNull()
     expect(root().hasAttribute('data-ot-theme')).toBe(false)
-    expect(metas()).toEqual([['#0d0e10', '']])
+    expect(metas()).toEqual([['#191e1c', '']])
   })
 
   it('ignores a theme cached for the other side', () => {

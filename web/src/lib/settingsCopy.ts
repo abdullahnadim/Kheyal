@@ -531,20 +531,20 @@ export const SETTINGS_COPY = {
 
   // Settings → About
   about: {
-    title: msg('About OpenTodo'),
+    title: msg('About Kheyal'),
     icon: 'heart',
     description: {
-      version: msg('OpenTodo {version} · free and open source · no tracking, no telemetry.'),
-      plain: msg('Free and open source · no tracking, no telemetry.'),
+      version: msg('Kheyal {version} · Based on OpenTodo (AGPL-3.0) · no telemetry.'),
+      plain: msg('Kheyal · Based on OpenTodo (AGPL-3.0) · no telemetry.'),
     },
     rows: {
       help: { label: msg('Help'), description: msg('The guides of this version, inside the app and offline.') },
-      docs: { label: msg('Documentation'), description: msg('The same guides on the website, with setup and self-hosting.') },
-      website: { label: msg('Website'), description: msg('News, guides, comparisons and what is new in each release.') },
+      docs: { label: msg('Documentation'), description: msg('Guides, setup and self-hosting documentation.') },
+      website: { label: msg('Website'), description: msg('Upstream OpenTodo project website and release notes.') },
       feedback: { label: msg('Feedback and problems'), description: msg('Write it here. It opens as a GitHub issue or an email.') },
       community: { label: msg('Community'), description: msg('Questions, ideas and other people who use OpenTodo, on Discord.') },
-      x: { label: msg('Follow on X'), description: msg('Releases and what is being built, on X.') },
-      source: { label: msg('Source code'), description: msg('A star on GitHub helps other people find it.') },
+      x: { label: msg('Follow on X'), description: msg('Upstream releases and updates on X.') },
+      source: { label: msg('Source code'), description: msg('Kheyal fork and upstream OpenTodo source under AGPL-3.0.') },
       welcome: { label: msg('Welcome note'), description: msg('The thank-you shown the first time you opened this server.') },
       channel: { label: msg('Native channel'), description: msg('Dropped messages: {list}') },
     },

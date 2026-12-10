@@ -119,7 +119,7 @@ describe('Settings › Appearance › Theme', () => {
     await waitFor(() => bars().some(([c]) => c === '#2e3440'), 'the dark bar')
     expect(root().hasAttribute('data-ot-theme')).toBe(false)
     expect(root().hasAttribute('data-theme')).toBe(false)
-    expect(bars()).toEqual([['#047857', '(prefers-color-scheme: light)'], ['#2e3440', '(prefers-color-scheme: dark)']])
+    expect(bars()).toEqual([['#4d6c5f', '(prefers-color-scheme: light)'], ['#2e3440', '(prefers-color-scheme: dark)']])
     setSystemDark(true)
     await waitFor(() => root().getAttribute('data-ot-theme') === 'test-night', 'dark at sunset')
     expect(root().getAttribute('data-theme')).toBe('dark')

@@ -72,6 +72,7 @@ On a Mac, use <kbd>⌘</kbd> where this page says <kbd>Ctrl</kbd>, and <kbd>Opti
 
 | Keys | What it does |
 | --- | --- |
+| <kbd>g</kbd> then <kbd>0</kbd> | Go to Home |
 | <kbd>g</kbd> then <kbd>i</kbd> | Go to Inbox |
 | <kbd>g</kbd> then <kbd>t</kbd> | Go to Today |
 | <kbd>g</kbd> then <kbd>u</kbd> | Go to Upcoming |

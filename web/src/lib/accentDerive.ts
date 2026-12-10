@@ -39,14 +39,14 @@ export interface DerivedAccent {
  */
 export const BASE_TOKENS: Record<'light' | 'dark', Record<string, [number, number, number]>> = {
   light: {
-    canvas: [0.9542, 0.0034, 247.86], surface: [1, 0, 0], raised: [0.9757, 0, 0], pop: [1, 0, 0], 'selected-row': [0.9632, 0.0034, 247.86],
-    'text-strong': [0.2126, 0.0067, 258.37], text: [0.2126, 0.0067, 258.37], muted: [0.491, 0.0142, 259.82], faint: [0.5145, 0.0133, 252.19],
+    canvas: [0.9665, 0.0067, 97.35], surface: [1, 0, 0], raised: [0.978, 0.005, 97], pop: [1, 0, 0], 'selected-row': [0.955, 0.007, 110],
+    'text-strong': [0.278, 0.0101, 164.15], text: [0.278, 0.0101, 164.15], muted: [0.485, 0.011, 164.15], faint: [0.51, 0.01, 164.15],
     danger: [0.5283, 0.1796, 27.4], warning: [0.4921, 0.1095, 66.01], info: [0.5071, 0.162, 260.46], success: [0.5081, 0.1049, 165.61], p1: [0.5771, 0.2152, 27.33],
   },
   dark: {
-    canvas: [0.1635, 0.0045, 264.44], surface: [0.1959, 0.0062, 271.09], raised: [0.2184, 0.0079, 274.56], pop: [0.2271, 0.0079, 274.58], 'selected-row': [0.2389, 0.0082, 264.41],
-    'text-strong': [0.9459, 0.0029, 264.54], text: [0.9459, 0.0029, 264.54], muted: [0.7273, 0.0111, 261.78], faint: [0.66, 0.0147, 262.36],
-    danger: [0.6986, 0.1576, 23.81], warning: [0.7665, 0.1303, 73.04], info: [0.6988, 0.133, 259.53], success: [0.7729, 0.1535, 163.22], p1: [0.7106, 0.1661, 22.22],
+    canvas: [0.2291, 0.0084, 169.54], surface: [0.268, 0.0095, 164.15], raised: [0.295, 0.01, 164], pop: [0.302, 0.01, 164], 'selected-row': [0.295, 0.011, 164],
+    'text-strong': [0.942, 0.005, 97], text: [0.942, 0.005, 97], muted: [0.775, 0.01, 140], faint: [0.735, 0.011, 140],
+    danger: [0.765, 0.138, 23.81], warning: [0.795, 0.13, 73.04], info: [0.765, 0.122, 259.53], success: [0.785, 0.13, 163.22], p1: [0.74, 0.155, 22.22],
   },
 }
 
@@ -59,7 +59,7 @@ export const MIX = { hover: 0.86, softLight: 0.1, softTextLight: 0.8, focusLight
  * light and its accent text in dark, rounded down. A derived accent must be at
  * least this far from both, in both modes. accentDerive.test.ts recomputes it.
  */
-export const RED_GUARD = { light: 4.13, dark: 2.72 }
+export const RED_GUARD = { light: 4.13, dark: 2.35 }
 
 /** The lightness step of the searches, and how many steps they may take. */
 const STEP = 0.005

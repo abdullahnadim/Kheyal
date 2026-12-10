@@ -80,11 +80,11 @@ describe('orderDestinations (sidebar-polish 3.1)', () => {
   it('a move stores the whole order and keeps unknown ids', async () => {
     await applyOps([{ id: 'o1', entity: 'user_prefs', entityId: 'me', field: 'sidebar_order', value: 'today,hologram', ts: Date.now(), device: 'newer' }] as never)
     const row = await db.userPrefs.get('me')
-    expect(destinationOrder(row).slice(0, 3)).toEqual(['today', 'inbox', 'upcoming'])
+    expect(destinationOrder(row).slice(0, 3)).toEqual(['today', 'home', 'inbox'])
     expect(await moveDestination(row, 'today', -1)).toBe(false)
     expect(await moveDestination(row, 'calendar', -4)).toBe(true)
     const stored = (await db.userPrefs.get('me'))!.sidebar_order!.split(',')
-    expect(stored.slice(0, 5)).toEqual(['calendar', 'today', 'inbox', 'upcoming', 'anytime'])
+    expect(stored.slice(0, 5)).toEqual(['calendar', 'today', 'home', 'inbox', 'upcoming'])
     expect(stored.at(-1)).toBe('hologram')
   })
   it('the phone tab bar keeps Inbox, Today and Upcoming in that order, and nothing else', () => {
@@ -119,7 +119,7 @@ describe('applyAppearance', () => {
     expect(root.getAttribute('data-theme')).toBe('dark')
     expect(root.getAttribute('data-accent')).toBe('orange')
     expect(document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]')!.content).toBe('dark')
-    expect(metas()).toEqual([['#0d0e10', '']])
+    expect(metas()).toEqual([['#191e1c', '']])
     expect(JSON.parse(localStorage.getItem(CACHE_KEY)!)).toEqual({ mode: 'dark', accent: 'orange', bar: '#c2410c' })
   })
 
@@ -130,7 +130,7 @@ describe('applyAppearance', () => {
     const root = document.documentElement
     expect(root.hasAttribute('data-theme')).toBe(false)
     expect(root.hasAttribute('data-accent')).toBe(false)
-    expect(metas()).toEqual([['#047857', '(prefers-color-scheme: light)'], ['#0d0e10', '(prefers-color-scheme: dark)']])
+    expect(metas()).toEqual([['#4d6c5f', '(prefers-color-scheme: light)'], ['#191e1c', '(prefers-color-scheme: dark)']])
   })
 })
 
@@ -181,9 +181,9 @@ describe('custom accent', () => {
     expect(cachedCustom('#1f6feb')).toBeNull()
     // System mode: the derived light accent in light, the dark canvas in dark.
     applyAppearance({ mode: 'system', accent: 'custom', custom: '#000080' }, document, v)
-    expect(metas()).toEqual([[v.light, '(prefers-color-scheme: light)'], ['#0d0e10', '(prefers-color-scheme: dark)']])
+    expect(metas()).toEqual([[v.light, '(prefers-color-scheme: light)'], ['#191e1c', '(prefers-color-scheme: dark)']])
     applyAppearance({ mode: 'dark', accent: 'custom', custom: '#000080' }, document, v)
-    expect(metas()).toEqual([['#0d0e10', '']])
+    expect(metas()).toEqual([['#191e1c', '']])
     // Back to a built-in theme: the inline values are cleared.
     applyAppearance({ mode: 'light', accent: 'blue', custom: '#000080' })
     expect(root().getAttribute('data-accent')).toBe('blue')
@@ -194,7 +194,7 @@ describe('custom accent', () => {
   it('a custom accent without derived values shows the default accent', () => {
     applyAppearance({ mode: 'light', accent: 'custom', custom: '#1f6feb' })
     expect(root().hasAttribute('data-accent')).toBe(false)
-    expect(metas()).toEqual([['#047857', '']])
+    expect(metas()).toEqual([['#4d6c5f', '']])
   })
 
   it('a malformed cache is not used', () => {
@@ -313,7 +313,7 @@ describe('applyAppearance with a theme (theme-engine D4, D8)', () => {
     // happy-dom reports a light scheme: the light side is OpenTodo Light, exactly as without a theme.
     expect(document.documentElement.hasAttribute('data-ot-theme')).toBe(false)
     expect(document.documentElement.hasAttribute('data-theme')).toBe(false)
-    expect(metas()).toEqual([['#047857', '(prefers-color-scheme: light)'], ['#2e3440', '(prefers-color-scheme: dark)']])
+    expect(metas()).toEqual([['#4d6c5f', '(prefers-color-scheme: light)'], ['#2e3440', '(prefers-color-scheme: dark)']])
   })
 
   it('the OpenTodo themes write no sheet and keep the bars as before', () => {

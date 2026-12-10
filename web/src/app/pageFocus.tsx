@@ -19,7 +19,7 @@ export function pageTitle(heading: string | null | undefined): string {
   // A branded instance (instance-branding) names itself in the tab.
   const app = getBranding().name
   if (app) return page ? `${page} – ${app}` : app
-  return page ? t.plain('{page} – OpenTodo', { page }) : 'OpenTodo'
+  return page ? t.plain('{page} – Kheyal', { page }) : 'Kheyal'
 }
 
 /** The page's level-one heading: the header's title, or the phone bar's below 768 px. */

@@ -43,9 +43,9 @@ export const subscribeBranding = store.subscribe
 /** The branding, re-rendering when it changes. */
 export const useBranding = store.use
 
-/** The instance name: the owner's, or OpenTodo. */
+/** The instance name: the owner's, or Kheyal. */
 export function instanceName(b: Branding = store.get()): string {
-  return b.name || 'OpenTodo'
+  return b.name || 'Kheyal'
 }
 
 /** The address of the logo at one rendered size, or undefined without a logo. */

@@ -87,7 +87,7 @@ export const SHORTCUT_SECTIONS: { id: ShortcutSection; title: string }[] = [
  * same time (the Trash has no task list, so its `j` never meets the list's).
  */
 export const VIEW_SCOPES: Record<string, ShortcutScope[]> = {
-  inbox: ['list'], today: ['list'], upcoming: ['list'], anytime: ['list'], someday: ['list'], completed: ['list'], assigned: ['list'],
+  home: [], inbox: ['list'], today: ['list'], upcoming: ['list'], anytime: ['list'], someday: ['list'], completed: ['list'], assigned: ['list'],
   project: ['list', 'board', 'timeline', 'calendar'], label: ['list'], filter: ['list'], view: ['list', 'board'], views: [], labels: [],
   // The Month view keys are its own `view` entries (month-and-timeline-views): it hosts no lane-and-blocks calendar.
   dashboard: [], day: ['calendar'], week: ['calendar'], month: [], quarter: [], plan: [], trash: [], feed: [], ask: [], import: [], settings: [], share: [], task: ['panel'], help: [],
@@ -153,6 +153,7 @@ export const SHORTCUTS: Shortcut[] = [
   { id: 'global.redo', keys: ['Ctrl+Shift+Z', '⌘+Shift+Z', 'Ctrl+Y'], description: 'Redo the change undone last', section: 'everywhere', scope: 'global', notInDialog: true },
 
   // ---- go to
+  { id: 'go.home', keys: ['g 0'], label: 'Home', description: 'Go to Home', section: 'go', scope: 'global' },
   { id: 'go.inbox', keys: ['g i'], label: 'Inbox', description: 'Go to Inbox', section: 'go', scope: 'global' },
   { id: 'go.today', keys: ['g t'], label: 'Today', description: 'Go to Today', section: 'go', scope: 'global' },
   { id: 'go.upcoming', keys: ['g u'], label: 'Upcoming', description: 'Go to Upcoming', section: 'go', scope: 'global' },

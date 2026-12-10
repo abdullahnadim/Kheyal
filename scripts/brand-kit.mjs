@@ -7,11 +7,11 @@
 export const WORDMARK = 'web/src/ui/icons/wordmark.svg'
 export const FONT = 'web/src/assets/fonts/InterVariable-latin.woff2'
 
-const SLATE = '#0f172a'
-const EMERALD = '#34d399'
-const EMERALD_DARK = '#047857'
-const WHITE = '#ffffff'
-const TAGLINE = 'A to-do app that runs on your own server.'
+const SLATE = '#191e1c'
+const EMERALD = '#89a99a'
+const EMERALD_DARK = '#4d6c5f'
+const WHITE = '#f5f4ef'
+const TAGLINE = 'A little more mindful, every day.'
 const NOTE = '<!-- OpenTodo brand mark. Part of OpenTodo, AGPL-3.0 (see LICENSE). The wordmark is outlined from Inter (SIL Open Font License 1.1). -->'
 
 /** Variants of the mark alone: tray colour, tick colour. */

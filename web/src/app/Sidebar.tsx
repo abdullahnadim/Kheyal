@@ -155,6 +155,16 @@ export function Sidebar({ route, user, onSearch, onAddTask, onShortcuts, onFeedb
       </div>
       {all ? null : space === 'notes' ? <Suspense fallback={null}><NotesSidebar route={route} collapsed={collapsed} /></Suspense>
         : space === 'habits' ? <Suspense fallback={null}><HabitsSidebar route={route} collapsed={collapsed} /></Suspense> : <>
+      <SidebarGroup title={t('Organize')} label={t('Organize')} collapsed={collapsed} tight testId="sidebar-organize">
+        {item({ view: 'projects' }, t('Projects'), 'layers')}
+        {on('notes') && item({ view: 'notes' }, t('Notes'), 'notebook-pen')}
+      </SidebarGroup>
+      {(on('focus') || on('habits')) && (
+        <SidebarGroup title={t('Personal')} label={t('Personal')} collapsed={collapsed} tight testId="sidebar-personal">
+          {on('focus') && item({ view: 'focus' }, t('Focus'), 'clock')}
+          {on('habits') && item({ view: 'habits' }, t('Habits'), 'leaf')}
+        </SidebarGroup>
+      )}
       {finding && !collapsed && (
         <div className="pt-3" data-sidebar-find>
           <input ref={findInput} className="ui-input py-1.5 text-body" type="search" placeholder={t('Find a project, label or view…')} aria-label={t('Find in the sidebar')}

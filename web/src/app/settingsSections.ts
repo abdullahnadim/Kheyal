@@ -140,9 +140,10 @@ export const SETTINGS_SECTIONS: readonly SettingsSection[] = translatedList<Sett
   },
   // welcome-note: the version, docs, website, feedback and support links.
   { id: 'about', label: msg('About'), group: 'app', icon: 'heart', description: () => t('Version, documentation, website, feedback and support') },
+  { id: 'data', label: msg('Data'), group: 'data', icon: 'download', description: () => t('Export, import, sync status and archived projects') },
   {
     id: 'integrations', label: msg('Integrations'), group: 'data', icon: 'link',
-    description: () => t('Calendar apps (CalDAV), calendar feeds and sync, issues, webhooks, API tokens, the assistant and AI assistants (MCP)'),
+    description: () => t('Optional technical tools: CalDAV, calendar feeds, issues, webhooks, API tokens, assistant and MCP'),
     pages: pages([
       page({ id: 'caldav', label: msg('Calendar apps (CalDAV)'), icon: 'calendar-sync', help: 'settings/caldav', demo: [msg('calendar apps (CalDAV)')] }),
       page({ id: 'calendar-feeds', label: msg('Calendar feeds'), icon: 'rss', help: 'settings/calendar-feeds', demo: [msg('calendar feeds')] }),
@@ -155,7 +156,6 @@ export const SETTINGS_SECTIONS: readonly SettingsSection[] = translatedList<Sett
       page({ id: 'app-links', label: msg('Links to other apps'), icon: 'external-link', help: 'settings/app-links' }),
     ]),
   },
-  { id: 'data', label: msg('Data'), group: 'data', icon: 'download', description: () => t('Export, import, sync status and archived projects') },
   {
     id: 'people', label: msg('People'), group: 'server', icon: 'users',
     description: (u) => (owner(u) ? (getHosted() ? t('Users, invitations, members and access policies') : t('Users, invitations, members, access policies and single sign-on')) : t('Users, invitations and members')),

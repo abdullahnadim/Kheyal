@@ -102,7 +102,7 @@
       root.setAttribute('data-ot-theme', shown.id)
     }
     var lightBar = light ? light.bar : bar
-    var darkBar = dark ? dark.bar : '#0d0e10'
+    var darkBar = dark ? dark.bar : '#191e1c'
     var metas = document.querySelectorAll('meta[name="theme-color"]')
     for (var m = 0; m < metas.length; m++) metas[m].parentNode.removeChild(metas[m])
     var add = function (content, media) {
@@ -113,8 +113,8 @@
       document.head.appendChild(el)
     }
     if (a.mode === 'dark') add(darkBar)
-    else if (a.mode === 'light') add(lightBar || '#047857')
-    else if (lightBar || dark) { add(lightBar || '#047857', '(prefers-color-scheme: light)'); add(darkBar, '(prefers-color-scheme: dark)') }
+    else if (a.mode === 'light') add(lightBar || '#4d6c5f')
+    else if (lightBar || dark) { add(lightBar || '#4d6c5f', '(prefers-color-scheme: light)'); add(darkBar, '(prefers-color-scheme: dark)') }
   } catch (e) {
     // Blocked storage or bad JSON: the defaults apply.
   }

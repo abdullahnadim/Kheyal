@@ -12,6 +12,7 @@ import type { DashboardPeriod } from '../lib/stats'
 export const STATS_PERIODS: readonly DashboardPeriod[] = ['today', 'this-week', 'this-month', 'this-quarter', 'this-year', 'last-week']
 
 export type Route =
+  | { view: 'home' }
   | { view: 'inbox' }
   | { view: 'today' }
   | { view: 'upcoming' }
@@ -97,7 +98,7 @@ export type Route =
  * does every screen whose own action ends the page: see `offersQuickAdd`.
  */
 export const VIEW_QUICK_ADD: Readonly<Record<Route['view'], boolean>> = {
-  inbox: true, today: true, upcoming: true, someday: true, anytime: true,
+  home: true, inbox: true, today: true, upcoming: true, someday: true, anytime: true,
   day: true, week: true, month: true, quarter: true, plan: true,
   completed: true, assigned: true, project: true, task: true, label: true, labels: true,
   places: true, place: true, projects: true, filter: true, views: true, view: true,
@@ -124,7 +125,7 @@ export function offersQuickAdd(r: Route): boolean {
 export const SETTINGS_SECTION_IDS = [
   'account', 'workspaces', 'appearance',
   'general', 'language', 'notifications', 'capture', 'about',
-  'integrations', 'data',
+  'data', 'integrations',
   'people', 'server',
 ] as const
 export type SettingsSectionId = (typeof SETTINGS_SECTION_IDS)[number]
@@ -155,6 +156,8 @@ export function parseRoute(pathname: string): Route {
   const [path, query = ''] = address.split('?')
   const parts = path.split('/').filter(Boolean)
   switch (parts[0]) {
+    case 'home':
+      return { view: 'home' }
     case undefined:
     case 'inbox':
       return { view: 'inbox' }

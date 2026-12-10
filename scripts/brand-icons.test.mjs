@@ -68,7 +68,7 @@ test('the iOS app icon is the opaque colour mark at 1024 px', () => {
   const png = read(IOS_ICON)
   assert.equal(png[24], 8, 'bit depth')
   assert.equal(png[25], 2, 'colour type 2: RGB without alpha, as the App Store requires')
-  assert.deepEqual(firstPixel(png), [0x0f, 0x17, 0x2a], 'the corner is the slate square')
+  assert.deepEqual(firstPixel(png), [0x19, 0x1e, 0x1c], 'the corner is the charcoal square')
 })
 
 test('the Android icons are written from the brand source', () => {

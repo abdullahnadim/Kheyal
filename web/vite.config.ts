@@ -58,14 +58,14 @@ export default defineConfig({
       injectRegister: 'script-defer',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'pwa-maskable-512.png'],
       manifest: {
-        name: 'OpenTodo',
-        short_name: 'OpenTodo',
-        description: 'Your tasks, your server. Open-source, local-first task manager.',
-        theme_color: '#047857',
+        name: 'Kheyal',
+        short_name: 'Kheyal',
+        description: 'Kheyal (খেয়াল) — a calm, local-first space for your tasks, notes, and daily focus.',
+        theme_color: '#4d6c5f',
         // The dark canvas (DARK_BAR in src/ui/tokens/accents.ts): a manifest has one splash
         // colour, and a bright flash on a phone in dark mode is worse than a dark splash
         // before a light app. appearance.test.ts pins it to DARK_BAR.
-        background_color: '#0d0e10',
+        background_color: '#191e1c',
         display: 'standalone',
         start_url: '/',
         scope: '/',

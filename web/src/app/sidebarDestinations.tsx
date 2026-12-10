@@ -86,7 +86,7 @@ function UnreadBadge({ n, label }: { n: number; label: string }) {
 }
 
 // Each More destination once, as data: an item in the inline group, or a menu item.
-export type MoreEntry = { id: Promotable | 'ask' | 'review' | 'stats' | 'places' | 'rules'; route: Route; label: string; icon: IconName; badge?: ReactNode; note?: string; tip?: string }
+export type MoreEntry = { id: Promotable | 'anytime' | 'views' | 'ask' | 'review' | 'stats' | 'places' | 'rules'; route: Route; label: string; icon: IconName; badge?: ReactNode; note?: string; tip?: string }
 
 /** Whether a destination's route is on in the current workspace (workspace-feature-switches D4). */
 const routeOn = (r: Route, on: (id: FeatureId | null | undefined) => boolean) => on(ROUTE_FEATURES[r.view])
@@ -98,6 +98,8 @@ const routeOn = (r: Route, on: (id: FeatureId | null | undefined) => boolean) =>
 export function moreEntriesOf(o: { shared: boolean; reviewDot: ReactNode; reviewText: string; unreadBadge: ReactNode; unreadTotal: number; ask: boolean; on?: (id: FeatureId | null | undefined) => boolean }): MoreEntry[] {
   const on = o.on ?? (() => true)
   const all: MoreEntry[] = [
+    { id: 'anytime', route: { view: 'anytime' }, label: t('Anytime'), icon: 'coffee' },
+    { id: 'views', route: { view: 'views' }, label: t('Views'), icon: 'rows-3' },
     // Waiting, Someday and Assigned to me are built-in views on the Views page (fewer-destinations D2).
     { id: 'completed', route: { view: 'completed' }, label: t('Completed'), icon: 'circle-check-big' },
     { id: 'review', route: { view: 'review' }, label: t('Review'), icon: 'clipboard-check', badge: o.reviewDot, note: o.reviewText, tip: o.reviewText },
@@ -159,17 +161,16 @@ const VIEWS_PAGES = new Set<Route['view']>(['views', 'filter', 'waiting', 'somed
 const TAB_BAR_VIEWS = new Set<Route['view']>(['inbox', 'today', 'upcoming'])
 
 /**
- * The primary destinations (app-shell "Sidebar structure", fewer-destinations D7), in
- * every "How you work" mode: Inbox, Today, Upcoming, Anytime, Calendar and Views.
+ * The primary destinations (Kheyal Main navigation):
+ * Home, Inbox, Today, Upcoming and Calendar.
  */
 function primaryDestinations(calendarMode: Route['view'], counts: { inbox?: number; today?: number }): { id: string; route: Route; label: string; icon: IconName; count?: number }[] {
   return [
+    { id: 'home', route: { view: 'home' }, label: t('Home'), icon: 'house' },
     { id: 'inbox', route: { view: 'inbox' }, label: t('Inbox'), icon: 'inbox', count: counts.inbox },
     { id: 'today', route: { view: 'today' }, label: t('Today'), icon: 'calendar-check', count: counts.today },
     { id: 'upcoming', route: { view: 'upcoming' }, label: t('Upcoming'), icon: 'calendar-days' },
-    { id: 'anytime', route: { view: 'anytime' }, label: t('Anytime'), icon: 'coffee' },
     { id: 'calendar', route: { view: calendarMode } as Route, label: t('Calendar'), icon: 'calendar-range' },
-    { id: 'views', route: { view: 'views' }, label: t('Views'), icon: 'rows-3' },
   ]
 }
 
