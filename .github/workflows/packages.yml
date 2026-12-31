@@ -130,7 +130,7 @@ jobs:
           echo "::warning::Homebrew skipped: PACKAGES_APP_ID or PACKAGES_APP_KEY is not set in the release environment"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: needs.release.outputs.homebrew == 'true'
-      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         id: token
         if: needs.release.outputs.homebrew == 'true'
         with:
@@ -162,7 +162,7 @@ jobs:
           echo "::warning::Scoop skipped: PACKAGES_APP_ID or PACKAGES_APP_KEY is not set in the release environment"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: needs.release.outputs.scoop == 'true'
-      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         id: token
         if: needs.release.outputs.scoop == 'true'
         with:
@@ -194,7 +194,7 @@ jobs:
           echo "::warning::APT and RPM repository skipped: PACKAGES_APP_ID, PACKAGES_APP_KEY or PACKAGES_SIGNING_KEY is not set in the release environment"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: needs.release.outputs.linux-repo == 'true'
-      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         id: token
         if: needs.release.outputs.linux-repo == 'true'
         with:
